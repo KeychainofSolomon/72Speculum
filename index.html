@@ -53,15 +53,10 @@ button:hover { background: var(--lapis-band); border-color: var(--pewter); }
 [hidden] { display: none !important; }
 .infernus { position: absolute; inset: 0; transform-origin: 50% 40%; will-change: transform, opacity; }
 .infernus .tabula { position: absolute; inset: 13vmin 6vmin 10vmin; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem; }
-#hell { margin: 0; font: min(1.45vw, 2.2vh)/1.18 "Cascadia Mono", Consolas, "DejaVu Sans Mono", "Courier New", monospace; color: #6a6a6a; outline: none; user-select: none; -webkit-user-select: none; }
-#hell .p { color: #fff; font-weight: bold; }
-#hell .h { color: #fff; }
-#hell .a { color: #fff; text-decoration: underline; }
-#hell .n { color: #8a8a8a; }
-#hell .i { color: #e6e6e6; }
-#hell .s { color: #cfcfcf; }
-#hell .w { color: #858585; }
-#hell .r { color: #333; }
+#hell { display: block; outline: none; }
+.infernus .locus, .infernus .iter, .infernus .usus, .infernus .status { transition: opacity 4s; }
+.infernus.tenebrae .locus, .infernus.tenebrae .iter, .infernus.tenebrae .usus, .infernus.tenebrae .status { opacity: .22; }
+.lectio .effigies { margin: 0 0 .8rem; font: .8rem/1.1 "Cascadia Mono", Consolas, "DejaVu Sans Mono", "Courier New", monospace; color: var(--ink); }
 .infernus .status { color: var(--pewter); font-size: .8rem; text-align: center; max-width: 62rem; }
 .infernus .log { width: min(62rem, 100%); min-height: 6em; font-size: .95rem; line-height: 1.5; text-align: center; }
 .infernus .log p { margin: 0; color: #5c5c5c; }
@@ -161,7 +156,7 @@ button:hover { background: var(--lapis-band); border-color: var(--pewter); }
     <div class="locus"><b id="locus"></b><span id="sensus"></span></div>
     <div class="iter"><span id="found"></span><button id="to-register">Plain register</button><button id="ascend">Lower the mirror</button></div>
     <div class="tabula">
-      <pre id="hell" tabindex="0" aria-label="Hell, drawn in letters. You are the @ sign."></pre>
+      <canvas id="hell" tabindex="0" aria-label="Hell, drawn in letters. You are the @ sign. What happens is told in words beneath it."></canvas>
       <div class="finis" id="finis" hidden></div>
       <div class="status" id="status"></div>
       <div class="log" id="log" aria-live="polite"></div>
@@ -558,7 +553,7 @@ addEventListener("resize", () => { if (!moving) { measure(); place(depth); } });
        strata: fire lies above and nothing lies below, because the theologians hold the
        loss of God (poena damni) to be the worse pain, and the fire (poena sensus) the less. */
 const infernus = (function () {
-  const W = 60, H = 22, pre = $("hell"), lectio = $("lectio");
+  const W = 60, H = 22, cv = $("hell"), lectio = $("lectio");
   let rs = Date.now() >>> 0, on = false, G = null, dlg = null, reading = false;
   const rnd = () => { rs = rs + 0x6D2B79F5 | 0; let t = Math.imul(rs ^ rs >>> 15, 1 | rs); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const ri = (a, b) => a + Math.floor(rnd() * (b - a + 1)), pick = (a) => a[Math.floor(rnd() * a.length)];
@@ -715,7 +710,7 @@ const infernus = (function () {
         if (st.river) { let x0 = ri(22, 34); for (let y = 1; y < H - 1; y++) { x0 = Math.max(18, Math.min(38, x0 + ri(-1, 1))); for (let k = 0; k < 3; k++) carve(x0 + k, y, "~"); } }
       }
       G.map = m; G.items = []; G.mobs = []; G.marks = new Map(); G.rev = [];
-      G.seen = new Uint8Array(W * H); G.vis = new Uint8Array(W * H);
+      G.seen = new Uint8Array(W * H); G.vis = new Uint8Array(W * H); G.glow = new Float32Array(W * H); G.far = new Set(); G.born = now();
       P.x = G.sx = rooms[0].cx; P.y = G.sy = rooms[0].cy; m[P.y][P.x] = st.fl;
       if (!st.open) {
         const d = flood(P.x, P.y), far = rooms.slice(1).sort((a, b) => d[b.cy * W + b.cx] - d[a.cy * W + a.cx])[0];
@@ -728,6 +723,11 @@ const infernus = (function () {
     (st.marks || []).forEach((t) => mark("*", t));
     if (st.altar) mark("_", "An altar, thrown down and put to another use. Those who are bound to you could be made one here (L).");
     if (st.tree) mark("T", "The tree. You eat, because you are empty, and it boils in the belly like molten brass.");
+    if (G.f === 9) for (let i = 0; i < 7; i++) { const at = spot(); if (at) { G.map[at[1]][at[0]] = "*"; G.marks.set(at[1] * W + at[0], "One of the seven stars, bound and burning. It did not come forth at its appointed time."); G.far.add(at[1] * W + at[0]); } }
+    for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {            // what burns lights what is beside it
+      const c = G.map[y][x], p = c === "^" ? .3 : c === "~" && LOOK[G.f].ember ? .14 : G.far.has(y * W + x) ? .35 : 0;
+      if (p) for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if (dx || dy) G.glow[(y + dy) * W + x + dx] = Math.min(.5, G.glow[(y + dy) * W + x + dx] + p);
+    }
     if (st.heads) for (let i = 0; i < 9; i++) mark("o", "A face under the ice. You have trodden on it. It curses you by a name that is not yours.");
     TABLETS.forEach((t, i) => { if (t.f === G.f) { const at = spot(); if (at) G.items.push({ x: at[0], y: at[1], g: "=", tab: i }); } });
     if (!st.open) {
@@ -757,19 +757,20 @@ const infernus = (function () {
 
   /* ---- what is lost ---- */
   function forget(how) {
-    const lost = G.mems.shift();
+    const lost = G.mems.shift(); spark("word", G.P.x, G.P.y, lost);
     say(how ? how.replace("%", lost) : "You can no longer remember " + lost + ".");
     if (!G.mems.length) end("shade");
   }
   function hurt(n, why) {
     G.P.hp -= n; if (why) say(why);
     if (G.P.hp > 0 || G.over) return;
-    say("You are torn apart. You are made whole again, so that it may go on.");
+    say("You are torn apart. You are made whole again, so that it may go on."); G.shake = now() + 450; G.born = now();
     forget(); G.P.hp = G.P.mhp;
     if (!G.over && free(G.sx, G.sy)) { G.P.x = G.sx; G.P.y = G.sy; }
   }
   function strike(a, d) {
     const n = Math.max(1, a.at + ri(0, 2) - d.df), you = d === G.P, seen = you || a === G.P || G.vis[d.y * W + d.x];
+    if (seen) spark("blow", d.x, d.y);
     if (you) return hurt(n, cap(a.n) + " strikes you.");
     d.hp -= n;
     if (d.hp > 0) { if (a === G.P) say("You strike " + d.n + "."); return; }
@@ -816,8 +817,8 @@ const infernus = (function () {
     if (G.turn % 5 === 0) G.mem--;
     if (G.turn % 8 === 0) G.mem -= allies().length;
     if (G.turn % 4 === 0 && P.hp < P.mhp) { P.hp++; if (!G.told.whole) { G.told.whole = 1; say("Your wounds close. It is not mercy. It is so that there will be more of you to hurt."); } }
-    if (G.mem < 30 && !G.told.way) { G.told.way = 1; say("You are losing the way you came."); }
-    if (G.mem >= 30) G.told.way = 0;
+    if (G.mem < 45 && !G.told.way) { G.told.way = 1; say("You are losing the way you came."); }
+    if (G.mem >= 45) G.told.way = 0;
     if (G.mem <= 0) { forget(); G.mem = 60; }
     if (G.f === 12 && !G.over && ++G.dark >= 40) end("dark");
     fov(); draw();
@@ -843,12 +844,13 @@ const infernus = (function () {
     else { P.x = x; P.y = y; arrive(); }
     tick();
   }
-  function ask(lines, opts) {
+  function ask(lines, opts, art) {
     dlg = opts; lectio.replaceChildren(...lines.map((t, i) => el(i ? "p" : "h3", null, t)));
+    if (art) lectio.prepend(el("pre", "effigies", art));
     opts.forEach((o, i) => { const b = el("button", "optio", (i + 1) + "   " + o[0]); b.addEventListener("click", () => choose(i)); lectio.append(b); });
     lectio.hidden = false;
   }
-  function choose(i) { const o = dlg[i]; dlg = null; lectio.hidden = true; pre.focus(); if (o[1]) o[1](); else draw(); }
+  function choose(i) { const o = dlg[i]; dlg = null; lectio.hidden = true; cv.focus(); if (o[1]) o[1](); else draw(); }
   function talk(m) {
     m = m || G.mobs.filter((o) => !o.ally && beside(o, G.P)).sort((a, b) => (b.k === "fallen") - (a.k === "fallen"))[0];
     if (!m) { say("There is no one beside you to speak to."); return draw(); }
@@ -857,16 +859,16 @@ const infernus = (function () {
     if (m.k === "watcher") {
       const w = m.w;
       return ask([w.n, "One of the Watchers, " + w.look + ". He taught the daughters of men " + w.art + ".", m.spoken ? "He has nothing more to teach you." : "\"I came down because I loved them,\" he says. \"Ask, and I will teach you as I taught them. It is what I am here for.\""],
-        m.spoken ? [["Leave him"]] : [["Learn what he taught (Torment)", () => { m.spoken = true; G.torment++; say(w.gift()); tick(); }], ["Leave him"]]);
+        m.spoken ? [["Leave him"]] : [["Learn what he taught (Torment)", () => { m.spoken = true; G.torment++; say(w.gift()); tick(); }], ["Leave him"]], effigy(m));
     }
     if (m.spoken) { say(m.n + " has nothing more to say to you."); return tick(); }
-    const lines = [m.n, m.n + ", a " + m.rank + " of this place, in the shape of " + m.look + "."];
+    const lines = [m.n, m.n + (m.rank === "Earl" ? ", an " : ", a ") + m.rank + " of this place, in the shape of " + m.look + "."];
     if (m.ordo === "First") lines.push("\"I was made next after Lucifer.\"");
     else if (m.ordo) lines.push("\"I was of the Order of " + m.ordo + ".\"");
     if (m.hope) lines.push("\"" + m.hope + "\" " + (m.n === "Amy" ? "The old book adds: which is impossible." : "It has been longer than that."));
     lines.push(m.rank === "King" ? "A king does not walk with the dead for less than something you cannot spare." : "It waits to hear what you will say.");
     const cost = price(m);
-    ask(lines, [[cost ? "Offer it " + cost + " of your Memoria" : "Offer it " + G.mems[0], () => parley(m, 0)], ["Plead with it", () => parley(m, 1)], ["Threaten it", () => parley(m, 2)], ["Kneel to it", () => parley(m, 3)], ["Turn away"]]);
+    ask(lines, [[cost ? "Offer it " + cost + " of your Memoria" : "Offer it " + G.mems[0], () => parley(m, 0)], ["Plead with it", () => parley(m, 1)], ["Threaten it", () => parley(m, 2)], ["Kneel to it", () => parley(m, 3)], ["Turn away"]], effigy(m));
   }
   function parley(m, a) {
     const o = ORDO[m.ordo] || {}, cost = price(m); let ok = false, angry = false;
@@ -941,35 +943,126 @@ const infernus = (function () {
         (named ? "You still know your name. There is no one to say it to." : "You do not know what you were called. Nothing here calls.") +
         (G.torment >= 3 ? "\n\nYou took what others remembered, so as to keep yourself. You kept it. It is all here with you." : "") +
         "\n\nThis does not end. You cannot leave it. Only the one who holds the mirror can lower it.\n\nEnter: another soul comes down.";
-    $("finis").hidden = false; pre.hidden = true;
+    $("finis").hidden = false; cv.hidden = true;
   }
 
-  /* ---- the letters ---- */
-  const esc = (c) => c === "<" ? "&lt;" : c === ">" ? "&gt;" : c === "&" ? "&amp;" : c;
-  function draw() {
-    const P = G.P, recall = G.mem >= 30; let h = "";
-    for (let y = 0; y < H; y++) {
-      let run = "", rc = "";
-      for (let x = 0; x < W; x++) {
-        const i = y * W + x, c = G.map[y][x]; let ch = " ", cl = "";
-        if (P.x === x && P.y === y) { ch = "@"; cl = "p"; }
-        else if (G.vis[i]) { const m = mobAt(x, y), it = m ? null : thingAt(x, y);
-          if (m) { ch = m.g; cl = m.ally ? "a" : m.hostile ? "h" : "n"; } else if (it) { ch = it.g; cl = "i"; } else { ch = c; cl = c === "#" ? "w" : c === S().fl ? "" : "s"; } }
-        else if (G.seen[i] && recall) { ch = c; cl = "r"; }
-        if (cl !== rc) { if (run) h += rc ? '<span class="' + rc + '">' + run + "</span>" : run; run = ""; rc = cl; }
-        run += esc(ch);
+  /* ---- the letters ----
+     [O] How it is drawn, after looking at how other games of letters do it:
+     after Brogue, every cell has its own slight shade (veins in the stone), light falls
+     off from the one who carries it, and fire and water never hold still; after Dwarf
+     Fortress, a cell has a ground as well as a letter (the walls are slabs, and those who
+     were sent are solid white with the letter cut out of them); after Caves of Qud, each
+     region keeps to its own few signs; after Cogmind, a blow, a loss and an arrival are
+     each shown by the letters themselves moving; after Stone Story, the figures you speak
+     with are drawn large, and there is one colour only. The one colour is fire. It is
+     gone below Dis, and nothing takes its place. The soul is its own lamp, and the lamp
+     is its memory: as that fails, the light shrinks and the way behind it rots. */
+  const g = cv.getContext("2d"), fx = [];
+  const FACE = '"Cascadia Mono", Consolas, "DejaVu Sans Mono", "Courier New", monospace';
+  let cw = 10, chh = 18, dirty = true, lastPaint = 0;
+  const hsh = (x, y, k) => { let n = Math.imul((x * 374761393 + y * 668265263 + k * 69069) | 0, 1274126177); n ^= n >>> 15; n = Math.imul(n, 2246822519); n ^= n >>> 13; return (n >>> 0) / 4294967296; };
+  /* each stratum's own signs: wall letters, how solid the wall's ground is, floor letters, whether fire still gives colour */
+  const LOOK = [
+    { wall: "#", slab: .16, fl: ".. ," }, { wall: "░▒", slab: .08, fl: "·. " }, { wall: "#%", slab: .14, fl: ".:'", ember: 1 },
+    { wall: "%&", slab: .1, fl: ".," }, { wall: "║", slab: .2, fl: "·." }, { wall: "§¶", slab: .08, fl: ".'", ember: 1 },
+    { wall: "#", slab: .14, fl: ". ", ember: 1 }, { wall: "█▓", slab: 0, fl: "+.", ember: 1, hot: 1 }, { wall: "╬", slab: .18, fl: "· " },
+    { wall: "§", slab: .04, fl: ". " }, { wall: "▓▒", slab: .2, fl: "─-_" }, { wall: ":;", slab: .05, fl: ". " }, { wall: " ", slab: 0, fl: " " }
+  ];
+  const EFFIGIES = {
+    bird: [" \\\\\\\\\\       /////", "  \\\\\\\\\\\\_^_//////", "   \\\\\\\\( v )////", "     \\\\\\) (///", "        \" \""],
+    beast: ["   /\\      /\\", "  /  \\____/  \\", "  | ()    () |", "   \\   \\/   /", "    \\ vvvv /", "     \\____/"],
+    rider: ["      _/\\_", "      (oo)", "     /|##|\\__", "   _/ |##|   \\___", "  /o  \\__/      /\\", "  \\_____________/ \\", "    ||      ||"],
+    angel: ["  \\\\\\   _   ///", "   \\\\\\ (_) ///", "    \\\\\\/|\\///", "     \\/ | \\/", "       / \\", "      /   \\"],
+    fire: ["      )", "     ) \\", "    / ) (", "   ( (   )", "    \\ ) /", "     `-'"],
+    man: ["     _/\\/\\_", "     \\____/", "     ( .. )", "     _\\__/_", "    /  ||  \\", "   /___||___\\"],
+    chained: ["   o========o", "    \\  __  /", "     \\(  )/", "      |##|", "   o==|##|==o", "      /  \\"]
+  };
+  const effigy = (m) => EFFIGIES[m.k === "watcher" ? "chained" : /fire$/.test(m.look) ? "fire" : /crow|raven|phoenix/.test(m.look) ? "bird" : /wolf/.test(m.look) ? "beast" : /riding|horse|dromedary/.test(m.look) ? "rider" : /angel|wings/.test(m.look) ? "angel" : "man"].join("\n");
+  const now = () => performance.now();
+  const spark = (k, x, y, s) => { fx.push({ k, x, y, s, t: now() }); if (fx.length > 40) fx.shift(); };
+
+  function size() {
+    const dpr = window.devicePixelRatio || 1;
+    chh = Math.max(8, Math.floor(Math.min(innerHeight * .56 / H, innerWidth * .86 / W / .6))); cw = Math.round(chh * .6);
+    cv.style.width = W * cw + "px"; cv.style.height = H * chh + "px"; cv.width = W * cw * dpr; cv.height = H * chh * dpr; dirty = true;
+  }
+  function paint(t) {
+    const st = S(), L = LOOK[G.f], P = G.P, dpr = window.devicePixelRatio || 1, age = still ? 1e6 : t - G.born;
+    const lamp = (st.r + 1.5) * (.6 + .4 * Math.min(1, G.mem / 50)), rot = Math.max(0, Math.min(1, (70 - G.mem) / 60));
+    const shake = !still && t < G.shake ? (G.shake - t) / 40 : 0;
+    g.setTransform(dpr, 0, 0, dpr, (Math.random() - .5) * shake, (Math.random() - .5) * shake);
+    g.fillStyle = "#000"; g.fillRect(-9, -9, W * cw + 18, H * chh + 18);
+    g.font = chh * .92 + "px " + FACE; g.textAlign = "center"; g.textBaseline = "middle";
+    const ink = (v, ember) => { v = Math.max(0, Math.min(1, v)); const a = Math.round(v * 255); return ember ? "rgb(" + a + "," + Math.round(a * .42) + "," + Math.round(a * .12) + ")" : "rgb(" + a + "," + a + "," + a + ")"; };
+    const put = (ch, x, y, v, ember, ground) => {
+      if (ground != null) { g.fillStyle = ink(ground, ember); g.fillRect(x * cw, y * chh, cw, chh); }
+      if (ch !== " ") { g.fillStyle = ink(v, ember); g.fillText(ch, x * cw + cw / 2, y * chh + chh / 2 + 1); }
+    };
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const i = y * W + x, c = G.map[y][x], vis = G.vis[i], n = hsh(x, y, G.f + 1);
+      if (!vis) {
+        if (G.far && G.far.has(i)) put("*+"[(t / 300 + n * 9 | 0) & 1], x, y, .5 + .4 * Math.sin(t / 200 + n * 30), false);
+        else if (G.seen[i] && hsh(x, y, 77) >= rot) put(c === "#" ? L.wall[n * L.wall.length | 0] : c === st.fl ? L.fl[hsh(x, y, 5) * L.fl.length | 0] : c, x, y, .15 + .05 * n, false, c === "#" ? L.slab * .25 : null);
+        continue;
       }
-      h += (rc ? '<span class="' + rc + '">' + run + "</span>" : run) + "\n";
+      const lum = Math.max(.3, Math.min(1, 1.2 - Math.hypot(x - P.x, (y - P.y) * 1.6) / lamp));
+      let ch = c, v = lum, em = false, ground = null;
+      if (c === "#") { ch = L.wall[n * L.wall.length | 0]; ground = L.slab * lum; v = lum * (.5 + .3 * n); if (L.hot) { em = true; v *= .8 + .2 * Math.sin(t / 900 + n * 6); } }
+      else if (c === st.fl) { ch = L.fl[hsh(x, y, 5) * L.fl.length | 0]; v = lum * (.4 + .25 * n); if (G.f === 10 && hsh(x, y, t / 400 | 0) > .985) { ch = "*"; v = .9; } }
+      else if (c === "^") { ch = "^'\"*^`"[(t / 110 + n * 9 | 0) % 6]; v = .75 + .25 * Math.sin(t / 70 + n * 40); em = true; }
+      else if (c === "~") { const ph = y * .7 + x * .35 - t / 320 + n; ch = "~≈~-"[Math.floor(ph) & 3]; v = .6 + .3 * Math.sin(ph * 1.6); em = !!L.ember; }
+      else if (c === ",") { ch = ",~."[(t / 800 + n * 7 | 0) % 3]; v = lum * .45; }
+      else if (c === ">") v = .7 + .3 * Math.sin(t / 400);
+      else v = lum * .95;
+      if (G.glow[i]) { v += G.glow[i] * (.6 + .4 * Math.sin(t / 90 + n * 20)); if (L.ember && c !== "#") em = true; }
+      const m = mobAt(x, y), it = m ? null : thingAt(x, y);
+      if (m) { em = false; ground = null; ch = m.g;
+        if (m.k === "servant") { ground = .55 + .45 * lum; v = 0; }                     // those who were sent: solid, the letter cut out
+        else if (m.k === "shade") v = .35 + .15 * Math.sin(t / 500 + m.x);
+        else if (m.k === "worm") { ch = "w~"[(t / 250 | 0) & 1]; v = .8; }
+        else v = m.hostile || m.ally ? 1 : .6;
+      } else if (it) { ch = it.g; v = .7 + .25 * Math.sin(t / 300 + n * 9); em = false; }
+      if (age < 700 && hsh(x, y, 3) * 600 > age) { ch = "░▒▓#%/\\"[Math.random() * 7 | 0]; v *= .45; ground = null; }      // it comes together out of noise
+      put(ch, x, y, v, em, ground);
+      if (m && m.ally) { g.fillStyle = "#fff"; g.fillRect(x * cw + 1, y * chh + chh - 2, cw - 2, 1); }
     }
-    pre.innerHTML = h;
+    // the soul: its own lamp, dimmer for every memory gone
+    const self = .5 + .5 * Math.min(1, G.mems.length / 7);
+    g.shadowColor = "#fff"; g.shadowBlur = chh * .9 * self; g.font = "bold " + chh * .92 + "px " + FACE;
+    put("@", P.x, P.y, self, false); g.shadowBlur = 0; g.font = chh * .92 + "px " + FACE;
+    for (const f of fx) {
+      const a = t - f.t;
+      if (f.k === "blow" && a < 130) { g.fillStyle = "#fff"; g.fillRect(f.x * cw, f.y * chh, cw, chh); }
+      else if (f.k === "blow" && a < 420) for (let j = 0; j < 5; j++) { const d = a / 420, q = j * 1.26 + f.x; put("*'`.·"[j], f.x + Math.cos(q) * d * 2.2, f.y + Math.sin(q) * d * 1.4, 1 - d, false); }
+      else if (f.k === "word" && a < 2800) for (let j = 0; j < f.s.length; j++) { const d = a / 2800, sp = .5 + hsh(j, f.x, f.y);      // what you forget falls out of you, letter by letter
+        put(f.s[j], f.x - f.s.length / 2 + j + Math.sin(a / 300 + j) * d, f.y + d * d * sp * 9, (1 - d) * .95, false); }
+    }
+    if (age < 2600 && !st.open) {                                      // the name of the place, once, as you come into it
+      const al = age < 300 ? age / 300 : Math.max(0, 1 - (age - 1300) / 1300);
+      g.globalAlpha = al; g.fillStyle = "#000"; g.fillRect(0, H * chh * .36, W * cw, chh * 5.2);
+      g.fillStyle = "#fff"; if ("letterSpacing" in g) g.letterSpacing = ".3em";
+      g.font = chh * .9 + "px Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif"; g.fillStyle = "#9c9c9c"; g.fillText(ROM[G.f], W * cw / 2, H * chh * .36 + chh * 1.5);
+      g.font = chh * 1.5 + "px Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif"; g.fillStyle = "#fff"; g.fillText(st.n, W * cw / 2, H * chh * .36 + chh * 3.3);
+      if ("letterSpacing" in g) g.letterSpacing = "0px"; g.globalAlpha = 1;
+    }
+  }
+  (function loop(t) {
+    requestAnimationFrame(loop);
+    if (!on || scene !== "hell" || !G || G.over || (still ? !dirty : t - lastPaint < 66)) return;
+    lastPaint = t; dirty = false; paint(t);
+  })(0);
+  addEventListener("resize", () => { if (on) size(); });
+  function draw() {
+    const P = G.P, a = allies(); dirty = true;
     $("locus").textContent = ROM[G.f] + " · " + S().n;
     $("sensus").textContent = "Substance " + Math.max(0, P.hp) + "/" + P.mhp + " · Memoria " + Math.max(0, G.mem) + " · Torment " + G.torment + " · Hardening " + P.lv;
-    const a = allies();
-    $("status").textContent = "You still remember: " + (G.mems.join(", ") || "nothing") + "." +
+    const kept = MEMS.concat(G.mems.filter((m) => !MEMS.includes(m))).map((m) => G.mems.includes(m) ? m : "░".repeat(m.length));     // what is gone leaves its shape
+    $("status").textContent = "You still remember: " + kept.join(", ") + "." +
       (a.length ? "  With you: " + a.map((m) => m.n + " " + m.hp + "/" + m.mhp).join(", ") + "." : "") +
       "  Carried: [1] relics " + G.inv[0] + ", [2] water " + G.inv[1] + ", [3] names " + G.inv[2] + ".";
     $("log").replaceChildren(...G.log.map((t) => el("p", null, t)));
     $("found").textContent = G.found.size + " of " + TABLETS.length + " tablets read";
+    $("infernus").classList.toggle("tenebrae", G.f === 12 && !G.over);
   }
 
   /* The house's condemned records lie where their kind belongs. Purgatory's are not here. */
@@ -980,7 +1073,7 @@ const infernus = (function () {
   function fresh() {
     G = { f: 0, P: { n: "you", x: 0, y: 0, hp: 30, mhp: 30, at: 4, df: 1, lv: 1, xp: 0 }, mem: 100, mems: MEMS.slice(), torment: 0,
       inv: [1, 0, 0], turn: 0, log: [], prayed: 0, over: null, dark: 0, found: new Set(), mobs: [], told: {} };
-    dlg = null; reading = false; lectio.hidden = true; $("finis").hidden = true; pre.hidden = false;
+    dlg = null; reading = false; lectio.hidden = true; $("finis").hidden = true; cv.hidden = false;
     gen(); say("You died. You remember that much."); say("No one judged you to your face. You are simply here, and He is not."); say(S().say);
     fov(); draw();
   }
@@ -1007,7 +1100,7 @@ const infernus = (function () {
     if (!on || scene !== "hell" || depth < 1 || e.ctrlKey || e.metaKey || e.altKey) return;
     if (key(e.key)) { e.preventDefault(); e.stopImmediatePropagation(); }
   }, true);
-  function enter() { on = true; if (!G || G.over) fresh(); else draw(); }
+  function enter() { on = true; size(); if (!G || G.over) fresh(); else draw(); }
   function leave() { on = depth > 0; dlg = null; reading = false; lectio.hidden = true; travel(0, () => { on = false; $("glass").focus(); }); }
   return { enter, leave, key, fresh, seed(n) { rs = n >>> 0; }, get G() { return G; }, get on() { return on; } };
 })();

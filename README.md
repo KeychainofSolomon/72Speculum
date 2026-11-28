@@ -20,7 +20,7 @@ You are `@`, a damned soul. Each stratum is made afresh when you come down into 
 | You have | What it is |
 |---|---|
 | **Substance** | What can be hurt. At nothing you are torn apart and made whole again, and lose a memory. |
-| **Memoria** | It runs down as you walk, faster for each of the fallen you keep. At nothing you lose a memory. Below 30 you forget the way you came. |
+| **Memoria** | It runs down as you walk, faster for each of the fallen you keep. At nothing you lose a memory. It is also your lamp: as it fails you see less far, and the way you came rots out of the map. |
 | **Memories** | Seven, the last of them your name. When none are left you are a shade, and the game is over. |
 | **Torment** | Rises when you devour a shade or learn from a Watcher. The shades come to fear you, and threats carry further. |
 
@@ -46,7 +46,9 @@ You are `@`, a damned soul. Each stratum is made afresh when you come down into 
 | `W` | a chained Watcher |
 | `"` `!` `?` `=` | relic, water, an angel's name, a tablet |
 | `^` `~` `,` | fire, the river of fire or boiling water, miry clay |
-| `*` `_` `T` `o` | something to see, an altar, the tree, a face in the ice |
+| `*` `_` `T` `o` | something to see (in Tartarus, a bound star), an altar, the tree, a face in the ice |
+
+The letters above are what each thing *is*. Each stratum draws its walls and floors in its own few signs, and fire and water never hold still. The only colour is fire, and it is gone below Dis. Those who were sent are solid white with the letter cut out of them.
 
 The fallen can be spoken to. Each tells you the order of angels it fell from, where its book says so, and each order still respects one way of being spoken to and despises another. Paying always works.
 
@@ -73,6 +75,7 @@ Fire lies above and nothing lies below: the theologians hold the loss of God to 
 - [S] The fallen, their ranks, shapes, former orders and hopes of return: the Goetia (Sloane 3825) and the older *Officium* witnesses (Wellcome MS 110, Book of Oberon). The angel's name that holds them: Testament of Solomon.
 - [O] After *Megami Tensei*: speaking with demons, binding them, the cost of keeping them, making two into one. After *Mystery Dungeon*: fresh floors, shared turns, a hunger that runs down.
 - [O] After *Demon: The Fallen*: the fallen were not answered either; the highest seat among them is empty; Torment.
+- [O] The look, after other games of letters: per-cell shading, falling light and moving fire and water (*Brogue*); a ground as well as a letter in each cell (*Dwarf Fortress*); a few signs per region (*Caves of Qud*); blows, losses and arrivals shown by the letters moving (*Cogmind*); large drawn figures and a single colour (*Stone Story RPG*).
 - [O] Annulus's own: which approach each order respects, all the numbers, the order of the strata, and the ornate oval mirror (the attested Solomonic mirrors are plain steel).
 
 Every choice is marked `[S]` (from a source) or `[O]` (our own) at the head of the Hell module in `index.html`.
