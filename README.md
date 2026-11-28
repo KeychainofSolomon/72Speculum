@@ -46,9 +46,42 @@ You are `@`, a damned soul. Each stratum is made afresh when you come down into 
 | `W` | a chained Watcher |
 | `"` `!` `?` `=` | relic, water, an angel's name, a tablet |
 | `^` `~` `,` | fire, the river of fire or boiling water, miry clay |
+| `×` | a snare you have noticed |
 | `*` `_` `T` `o` | something to see (in Tartarus, a bound star), an altar, the tree, a face in the ice |
 
 The letters above are what each thing *is*. Each stratum draws its walls and floors in its own few signs, and fire and water never hold still. The only colour is fire, and it is gone below Dis. Those who were sent are solid white with the letter cut out of them.
+
+## Snares
+
+Twenty-five, each belonging to one stratum. They lie hidden in plain floor. From one step away you may notice one, and the chance rises with Memoria; a noticed snare shows as `×` and can be walked round. Each is sprung once, and only by you. The Outer Darkness has none: there is nothing there.
+
+| | Snare | What it does | From |
+|---|---|---|---|
+| I | a snare | holds you fast 3 turns (you can still strike, speak and pray) | Ps 18:5 |
+| I | the dust of forgetting | Memoria −15 | Ps 88:12 |
+| II | a smooth pit | drops you into the next stratum | 1 Enoch 22:2 |
+| II | a place where a voice carries | everything hostile on the stratum hunts you | 1 Enoch 22:5-7 |
+| III | a buried fire | a ring of fire springs up round you | Isa 30:33 |
+| III | a drumskin | deafens you: for 20 turns the telling shows only `…` | Rashi on Jer 7:31 |
+| IV | deep mire | takes one thing you carry and holds you 2 turns | Ps 69:2 |
+| IV | the pit of tumult | your steps go astray for 8 turns | Ps 40:2; Eruvin 19a |
+| V | shackles | holds you 3 turns and brings one of the Zabaniya | Qur'an 69:30-32 |
+| V | the scorching wind | burns you and dries up all your water | Qur'an 56:42 |
+| VI | the shadow of black smoke | you see one step only, for 12 turns | Qur'an 56:43-44 |
+| VI | a scalding spring | burns you; every blow lands harder for 20 turns | Qur'an 22:19-20 |
+| VII | an undercut bank | the ground round you falls into the river | Apocalypse of Paul 31 |
+| VII | a hook | you can neither speak nor pray for 25 turns | Apocalypse of Peter 7 |
+| VIII | an open tomb | shuts you in with the fire for 4 turns | Dante IX-X |
+| VIII | the sight of the Furies | turns you to stone: 5 turns pass without you | Dante IX.52 |
+| IX | a triangle of art | one of the fallen is called to where you stand | Goetia (Sloane 3825), the triangle |
+| IX | a king's summons | calls one of your bound fallen away, or takes tribute | the *Officium*: the spirits under the four kings |
+| X | jagged rocks | a heavy blow, and a turn lost | 1 Enoch 10:5 |
+| X | a place without firm ground | puts you somewhere else, with the map forgotten | 1 Enoch 18:12, 21:1-2 |
+| XI | the wind of the wings | slides you across the ice until something stops you | Dante XXXIV.49-52 |
+| XI | a mouth in the ice | bites, and wakes a worm beside you | Dante XXXII.124-129; Mark 9:48 |
+| XII | the smoke of the pit | two locusts come out of it | Rev 9:2-3 |
+| XII | a sting | 2 Substance a turn for 10 turns; it cannot unmake you | Rev 9:5-6 |
+| XII | a seal | Memoria −35 | Apocalypse of Paul 41 |
 
 The fallen can be spoken to. Each tells you the order of angels it fell from, where its book says so, and each order still respects one way of being spoken to and despises another. Paying always works.
 
