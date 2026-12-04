@@ -52,16 +52,26 @@ button:hover { background: var(--lapis-band); border-color: var(--pewter); }
 .beyond.open { visibility: visible; }
 [hidden] { display: none !important; }
 .infernus { position: absolute; inset: 0; transform-origin: 50% 40%; will-change: transform, opacity; }
-.infernus canvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; cursor: crosshair; outline: none; }
-.infernus .locus, .infernus .iter, .infernus .usus, .infernus .prompt { position: absolute; text-shadow: 0 0 4px #000, 0 0 2px #000; }
+.infernus .tabula { position: absolute; inset: 13vmin 6vmin 10vmin; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem; }
+#hell { display: block; outline: none; }
+.infernus .locus, .infernus .iter, .infernus .usus, .infernus .status { transition: opacity 4s; }
+.infernus.tenebrae .locus, .infernus.tenebrae .iter, .infernus.tenebrae .usus, .infernus.tenebrae .status { opacity: .22; }
+.lectio .effigies { margin: 0 0 .8rem; font: .8rem/1.1 "Cascadia Mono", Consolas, "DejaVu Sans Mono", "Courier New", monospace; color: var(--ink); }
+.infernus .status { color: var(--pewter); font-size: .8rem; text-align: center; max-width: 62rem; }
+.infernus .log { width: min(62rem, 100%); min-height: 6em; font-size: .95rem; line-height: 1.5; text-align: center; }
+.infernus .log p { margin: 0; color: #5c5c5c; }
+.infernus .log p:nth-last-child(2) { color: var(--pewter); }
+.infernus .log p:last-child { color: var(--ink); }
+.infernus .finis { max-width: 34rem; text-align: center; line-height: 1.7; white-space: pre-line; font-size: 1.05rem; }
+.lectio .optio { display: block; width: 100%; text-align: left; margin-top: .5rem; }
+.infernus .locus, .infernus .iter, .infernus .usus { position: absolute; text-shadow: 0 0 4px #000, 0 0 2px #000; }
 .infernus .locus { left: 6vmin; top: 5vmin; max-width: 34rem; }
 .infernus .locus b { display: block; font-weight: normal; letter-spacing: .12em; font-size: 1.05rem; }
 .infernus .locus span { color: var(--pewter); font-size: .9rem; }
 .infernus .iter { right: 6vmin; top: 5vmin; display: flex; gap: .75rem; align-items: center; font-size: .8rem; color: var(--pewter); }
 .infernus .iter button { background: #000; padding: .3rem .7rem; }
-.infernus .usus { left: 0; right: 0; bottom: 5vmin; text-align: center; font-size: .8rem; color: var(--pewter); letter-spacing: .05em; }
-.infernus .prompt { left: 0; right: 0; top: 58%; text-align: center; letter-spacing: .1em; }
-.infernus .lectio { position: absolute; right: 7vmin; top: 14vmin; bottom: 14vmin; width: min(26rem, 80vw); overflow: auto; background: #000; border: 1px solid var(--ink); }
+.infernus .usus { left: 8vmin; right: 8vmin; bottom: 4.5vmin; text-align: center; font-size: .8rem; color: var(--pewter); letter-spacing: .05em; }
+.infernus .lectio { z-index: 3; position: absolute; right: 5vmin; top: 14vmin; bottom: 14vmin; width: min(21rem, 80vw); overflow: auto; background: #000; border: 1px solid var(--ink); }
 .lectio .gist { font-size: 1.05rem; margin-top: 0; }
 .lectio .close { color: var(--pewter); font-size: .8rem; letter-spacing: .08em; }
 /* the depth: the edges of the Vessel lie under moving water, out of focus */
@@ -107,12 +117,12 @@ button:hover { background: var(--lapis-band); border-color: var(--pewter); }
 
 <div class="threshold" id="threshold">
   <div class="mirror" id="mirror">
-    <button class="glass" id="glass" aria-label="Scry: be drawn into Hell"><canvas id="water" width="128" height="222"></canvas></button>
+    <button class="glass" id="glass" aria-label="Scry: be drawn down into Hell"><canvas id="water" width="128" height="222"></canvas></button>
     <svg id="frame" viewBox="0 0 420 960" aria-hidden="true"></svg>
   </div>
   <div class="legend" id="legend">
     <h1>SPECULUM</h1>
-    <p>Scry, and the glass draws you down into Hell, where the condemned records are kept. You change nothing there. What it shows is record, never a spirit.</p>
+    <p>Scry, and the glass draws you down into Hell. It shows you one damned soul, and you walk its descent for it. The house's condemned records lie along the way. What the glass shows is a vision and a record, never a spirit called.</p>
     <div class="gazes">
       <button id="scry">Scry</button>
       <button id="gaze-vas">Read the Vessel plainly</button>
@@ -143,11 +153,15 @@ button:hover { background: var(--lapis-band); border-color: var(--pewter); }
     </footer>
   </div>
   <div class="infernus" id="infernus" hidden>
-    <canvas id="hell" tabindex="0" aria-label="Hell. Walk with W A S D, turn with the arrow keys, leap with Space, read with E."></canvas>
     <div class="locus"><b id="locus"></b><span id="sensus"></span></div>
     <div class="iter"><span id="found"></span><button id="to-register">Plain register</button><button id="ascend">Lower the mirror</button></div>
-    <div class="prompt" id="prompt"></div>
-    <div class="usus">W A S D walk · mouse or ← → turn · Space leap · E read · Esc rise</div>
+    <div class="tabula">
+      <canvas id="hell" tabindex="0" aria-label="Hell, drawn in letters. You are the @ sign. What happens is told in words beneath it."></canvas>
+      <div class="finis" id="finis" hidden></div>
+      <div class="status" id="status"></div>
+      <div class="log" id="log" aria-live="polite"></div>
+    </div>
+    <div class="usus">W A S D or arrows walk (walk into a thing to strike it) · T speak · G devour a shade · P pray · 1 2 3 use · L make Legion · E read · Enter descend · Space wait · Esc lower the mirror</div>
     <div class="aside lectio" id="lectio" hidden></div>
   </div>
   <div class="depth" aria-hidden="true"><canvas id="deep-water" width="192" height="120"></canvas></div>
@@ -484,11 +498,11 @@ function travel(to, then) {
 let scene = "hall";
 function setScene(s) { scene = s; hall.hidden = s !== "hall"; $("infernus").hidden = s !== "hell"; }
 function gaze(which) { setScene("hall"); show(which); travel(1, () => $("return").focus()); }
-function scry() { if (still) return gaze("vas"); setScene("hell"); infernus.enter(); travel(1, () => $("hell").focus()); }
+function scry() { setScene("hell"); infernus.enter(); travel(1, () => $("hell").focus()); }
 $("glass").addEventListener("click", () => scry());
 $("scry").addEventListener("click", () => scry());
 $("ascend").addEventListener("click", () => infernus.leave());
-$("to-register").addEventListener("click", () => { if (document.pointerLockElement) document.exitPointerLock(); setScene("hall"); show("vas"); $("return").focus(); });
+$("to-register").addEventListener("click", () => { setScene("hall"); show("vas"); $("return").focus(); });
 $("gaze-vas").addEventListener("click", () => gaze("vas"));
 $("gaze-index").addEventListener("click", () => gaze("index"));
 $("tab-vas").addEventListener("click", () => show("vas"));
@@ -498,282 +512,655 @@ addEventListener("keydown", (e) => { if (e.key === "Escape" && depth === 1) { if
 addEventListener("resize", () => { if (!moving) { measure(); place(depth); } });
 
 /* ---------- Hell, seen through the glass ----------
-   A walkable place, drawn in black and white only. It shows records and never a spirit:
-   names stand as inscriptions on walls, and the shapes that dwell here are records.
-   [S] Dante, Inferno: the Gate and its words (III), nine circles entered by turning ever
-       to one side and down, the avaricious rolling weights in vain (VII), false counsellors
-       wrapped in flames (XXVI), thieves among serpents (XXIV), traitors fixed in the ice of
-       Cocytus (XXXII), no stars until the way out (XXXIV).
-   [S] Clavicula 1446 and the Officium (Book of Oberon): the four kings at the four
-       quarters, Oriens East, Paimon West, Amaymon South, Egin North. Book of Oberon: the
-       gatekeepers Beliall, Maleus, Malcranus; the seven senators; the emperor
-       Tantavalerion; the three devils Lucipher, Bellzebub, Satan.
-   [S] Pythagorean number: wall courses in the proportion 6 : 8 : 9 : 12 (octave, fifth,
-       fourth); the tetractys of ten for the ten ditches of Malebolge.
-   [O] Annulus's own: which record takes which shape and circle; setting the senators in
-       Dis and the three devils by the way out; and the folding of the paths. Each circle
-       is the same ring: a full turn sunwise brings you one circle lower with no stair,
-       and side passages open into other circles. The paths are grown from the Vessel's
-       last fingerprint, so one house always has the same Hell. */
+   What the glass shows is a vision: the descent of one damned soul, which you walk for
+   it, turn by turn, drawn in letters. It calls no spirit. The figures in it are figures
+   in a vision, and the house's own condemned records lie in it as tablets to be read.
+   The game is about one thing: this place is where God is not. Nothing here answers.
+
+   [S] is from a source; [O] is this game's own.
+   [S] Hebrew Bible (KJV wording where quoted): Sheol as the land of forgetfulness and of
+       silence (Ps 6:5, 88:10-12, 115:17; Isa 38:18); the Rephaim, the shades (Isa 14:9);
+       gates of brass and bars of iron (Ps 107:16); Tophet (Isa 30:33; Jer 7:31).
+   [S] New Testament: the great gulf fixed and the drop of water (Luke 16:24-26); outer
+       darkness (Matt 8:12, 22:13, 25:30); the worm that dieth not (Mark 9:48); angels in
+       chains under darkness (Jude 6; 2 Pet 2:4, "Tartarus"); the well of the abyss, its
+       locusts and their king Abaddon (Rev 9:1-11); Legion (Mark 5:9).
+   [S] 1 Enoch: the hollow places and the bright spring (22); the prison of the seven
+       stars, with no heaven above and no firm ground beneath (18:12-16, 21); Azazel under
+       the rocks at Dudael (10:4-5); what the Watchers taught (8; 69:8-10).
+   [S] Gospel of Nicodemus (Descent into Hell): the gates broken and the old dead led out.
+   [S] Apocalypse of Paul (Visio Pauli): the river of fire and its depths (31); the well
+       sealed with seven seals, whose prisoners are never remembered (41); the worm, the
+       cold and the gnashing of teeth (42); the respite on the Lord's day (44).
+   [S] Talmud, Eruvin 19a: the seven names of Gehinnom. Angels of destruction: Talmud.
+       The drums of Tophet: Rashi on Jer 7:31.
+   [S] Qur'an: seven gates (15:44); nineteen over it (74:30); the stern angels who do as
+       they are told (66:6); the Zabaniya (96:18); Malik's answer (43:77); the tree of
+       Zaqqum and the boiling water (37:62-67; 44:43-46).
+   [S] Dante, Inferno: the Gate's words (III); Dis, its iron walls and the fallen on its
+       gate (VIII); the tombs (IX-X); Cocytus, and the face trodden on in the ice (XXXII).
+   [S] The Officium line and the Goetia (Sloane 3825; Wellcome MS 110; Book of Oberon):
+       the four kings and their quarters; each spirit's rank, shape, former order and hope
+       of return, as those books give them. Naberius is a raven (Wellcome 110, the older).
+   [S] Testament of Solomon: each demon is thwarted by the name of an angel.
+   [O] After Megami Tensei: you may speak with the fallen in place of fighting, and bind
+       them to walk with you; keeping them costs you (there, Magnetite; here, memory);
+       two may be made one. After Mystery Dungeon: floors made afresh each descent, one
+       turn for you and one for everything else, a hunger that runs down.
+   [O] After Demon: The Fallen: the fallen remember Heaven and were not answered either;
+       the highest seat among them is empty; taking from the weak is counted as Torment.
+   [O] Which approach each former order respects, the numbers, and the order of the
+       strata: fire lies above and nothing lies below, because the theologians hold the
+       loss of God (poena damni) to be the worse pain, and the fire (poena sensus) the less. */
 const infernus = (function () {
-  const S = 27, C = 13, NB = 11, MW = S * NB, MH = S, GATE = 9, EXIT = 10;
-  const M = new Uint8Array(MW * MH).fill(1), T = new Uint8Array(MW * MH), TS = new Uint8Array(MW * MH), SP = new Int16Array(MW * MH).fill(-1);
-  const DX = [1, 0, -1, 0], DY = [0, 1, 0, -1], portal = new Map();
-  const at = (x, y) => y * MW + x;
-  const link = (x, y, d, tx, ty) => portal.set(at(x, y) * 4 + d, [tx - x - DX[d], ty - y - DY[d]]);
-  const CIRCLES = [
-    ["I", "Limbo", "Those held and not condemned: the suspected and the proscribed wait here."],
-    ["II", "The Lustful", ""], ["III", "The Gluttonous", ""],
-    ["IV", "The Avaricious and the Prodigal", "Work that was voided: labour in vain, rolled like a weight."],
-    ["V", "The Wrathful, in Styx", ""], ["VI", "The City of Dis", ""], ["VII", "The Violent", ""],
-    ["VIII", "Malebolge", "Words that did not stand burn as flames. What intruders sent crawls as serpents."],
-    ["IX", "Cocytus", "The damned, fixed in the ice."]];
-  // which shape a record takes, and in which circle it is kept (-1: at the Gate)
-  const FORM = { history: ["stele", -1], suspect: ["shade", 0], proscribe: ["shade", 0], lift: ["shade", 0], clear: ["shade", 0], work: ["weight", 3], words: ["flame", 7], datum: ["serpent", 7], damn: ["ice", 8] };
+  const W = 60, H = 22, cv = $("hell"), lectio = $("lectio");
+  let rs = Date.now() >>> 0, on = false, G = null, dlg = null, reading = false;
+  const rnd = () => { rs = rs + 0x6D2B79F5 | 0; let t = Math.imul(rs ^ rs >>> 15, 1 | rs); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const ri = (a, b) => a + Math.floor(rnd() * (b - a + 1)), pick = (a) => a[Math.floor(rnd() * a.length)];
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  const ROM = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII"];
+  const D4 = [[1, 0], [0, 1], [-1, 0], [0, -1]];
 
-  let seed = parseInt((REGISTRUM.vas.records.at(-1) || { hash: "1" }).hash.slice(0, 8), 16) || 1;
-  const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-  const pick = (a) => a[Math.floor(rnd() * a.length)];
+  /* r: how far you can see. Light fails as you go down. */
+  const STRATA = [
+    { n: "THE GATES OF SHEOL", r: 8, fl: ".",
+      say: "The gates of brass are broken and the bars of iron are cut in sunder. Someone came down here once and led the oldest dead out by the hand. No one has come since.",
+      marks: ["Over the arch, words cut in dark stone: ABANDON ALL HOPE, YOU WHO ENTER.", "The hinges are torn outward. Whatever broke these gates broke them from the inside, leaving."] },
+    { n: "THE HOLLOW PLACES", r: 8, fl: ".",
+      say: "Four hollow places, deep and wide and very smooth, made so that the spirits of the dead should be gathered in them. Three are dark.",
+      marks: ["One hollow was bright, and a spring of water rose in it. The basin is dry. Those who drank here are gone."] },
+    { n: "TOPHET", r: 7, fl: ".", haz: ["^", .06],
+      say: "The valley of the son of Hinnom. The pile of it is fire and much wood, and it was made ready long ago.",
+      marks: ["Drums were beaten here so that the fathers should not hear. The drums are still here."] },
+    { n: "THE MIRY CLAY", r: 7, fl: ".", haz: [",", .2],
+      say: "Tit ha-Yaven, the miry clay: one of the seven names the rabbis gave this place. The others are the Grave, Destruction, the Pit of Corruption, the Pit of Tumult, the Shadow of Death and the Nether Land.",
+      marks: ["Something under the clay has been sinking for a very long time and has not reached the bottom."] },
+    { n: "THE SEVEN GATES", r: 6, fl: ".", altar: 1,
+      say: "It has seven gates, and to each gate a share of them is given. Nineteen are set over it. They are stern, and they do what they are told.",
+      marks: ["Someone calls out to the keeper: Malik, let your Lord make an end of us. After a long time the answer comes: You will remain."] },
+    { n: "THE TREE OF ZAQQUM", r: 6, fl: ".", haz: ["~", .05], tree: 1,
+      say: "A tree grows out of the floor of the Fire. Its fruit is like the heads of devils. They eat of it and fill their bellies, and drink boiling water on top of it.", marks: [] },
+    { n: "THE RIVER OF FIRE", r: 6, fl: ".", river: 1,
+      say: "A river of fire, and a multitude standing in it: some to the knees, some to the navel, some to the lips, some to the eyebrows.",
+      marks: ["Of those in the deep pit beside the river it is said only: they did not hope in the Lord, that they might have him for a helper."] },
+    { n: "THE CITY OF DIS", r: 6, fl: ".",
+      say: "Walls that look like iron, and towers glowing red behind them. More than a thousand of those who rained down from Heaven stand over the gate.",
+      marks: ["Open tombs, the lids propped up, and fire inside each one."] },
+    { n: "THE COURTS OF THE FOUR KINGS", r: 5, fl: ".", altar: 1,
+      say: "Oriens in the east, Paymon in the west, Amaymon in the south, Egin in the north. They hold court as though this were a kingdom. It is a prison with thrones in it.",
+      marks: ["One seat stands above the four, and it is empty. No one here will say whom it is kept for, or whether he ever sat in it."] },
+    { n: "TARTARUS", r: 4, fl: ".",
+      say: "The angels who kept not their first estate are kept here, in everlasting chains under darkness. Seven stars lie bound together, burning, like great mountains.",
+      marks: ["A place with no heaven above it and no firm ground beneath it. There is no water in it, and there are no birds."] },
+    { n: "COCYTUS", r: 4, fl: "-", heads: 1,
+      say: "A lake frozen so hard that it looks like glass and not water. The fire was above you. This is further from Him than the fire is.",
+      marks: ["Here the worm does not rest, and there is cold, and gnashing of teeth."] },
+    { n: "THE WELL OF THE ABYSS", r: 3, fl: ".",
+      say: "The mouth of the well is narrow, and sealed with seven seals. Of whoever is put into it, no remembrance is ever made before the Father or the holy angels.",
+      marks: ["Chains as thick as towers run down into the well and come up slack. What they were forged for is not in them. Those who were shut up here say he was never brought down with them."] },
+    { n: "THE OUTER DARKNESS", r: 1, fl: " ", open: 1,
+      say: "There is nothing here. No fire, no ice, no keeper. You had thought the punishment was what would be done to you." }
+  ];
 
-  /* ---- textures: white line on black, read as grey and dithered later ---- */
-  const TEX = [];
-  function tex(w, h, draw) {
-    const k = 3, c = document.createElement("canvas"); c.width = w * k; c.height = h * k;
-    const g = c.getContext("2d"); g.scale(k, k); g.fillStyle = "#000"; g.fillRect(0, 0, w, h); g.strokeStyle = g.fillStyle = "#fff"; g.lineWidth = 1.6; g.textAlign = "center"; g.font = "bold 13px Palatino, 'Book Antiqua', Georgia, serif";
-    draw(g, w, h);
-    const d = g.getImageData(0, 0, w * k, h * k).data, o = new Uint8Array(w * k * h * k);
-    for (let i = 0; i < o.length; i++) o[i] = Math.min(255, d[i * 4] * 1.7);
-    TEX.push({ w: w * k, h: h * k, d: o, span: w / 128 }); return TEX.length - 1;
+  /* [O] what each former order still respects: 1 plead, 2 threaten, 3 kneel */
+  const ORDO = { Thrones: { like: 3, hate: 1 }, Dominations: { half: 1, hate: 2 }, Virtues: { odd: 1 }, Powers: { like: 2, hate: 3 }, First: { like: 3, hate: 2 } };
+  /* name, letter, kind, substance, strike, guard, first stratum, last stratum, how common,
+     then for the fallen: rank, former order, shape, hope (all [S], see the head of this module) */
+  const KIN = [
+    ["a shade", "s", "shade", 4, 1, 0, 1, 7, 0],
+    ["the angel of destruction", "a", "servant", 14, 6, 1, 3, 4, 5],
+    ["one of the Zabaniya", "z", "servant", 22, 7, 2, 5, 6, 5],
+    ["the angel of Tartarus", "t", "servant", 26, 8, 3, 7, 10, 3],
+    ["the worm that does not die", "w", "worm", 10, 7, 0, 11, 11, 7],
+    ["a locust of the pit", "l", "servant", 18, 9, 2, 12, 12, 8],
+    ["Raum", "R", "fallen", 10, 4, 1, 1, 3, 3, "Earl", "Thrones", "a crow"],
+    ["Naberius", "N", "fallen", 12, 4, 1, 1, 4, 3, "Marquis", null, "a raven that speaks in a hoarse voice"],
+    ["Malphas", "M", "fallen", 14, 5, 1, 2, 5, 3, "President", null, "a crow that speaks in a hoarse voice"],
+    ["Agares", "G", "fallen", 18, 6, 2, 3, 6, 3, "Duke", "Virtues", "an old man riding a crocodile, a goshawk on his fist"],
+    ["Marchosias", "C", "fallen", 22, 6, 2, 4, 7, 3, "Marquis", "Dominations", "a wolf with a gryphon's wings and a serpent's tail, breathing fire", "After twelve hundred years I shall return to the Seventh Throne."],
+    ["Phenex", "X", "fallen", 22, 7, 2, 5, 8, 3, "Marquis", null, "a phoenix with the voice of a child", "After twelve hundred years I shall return to the Seventh Throne."],
+    ["Focalor", "F", "fallen", 26, 7, 3, 6, 9, 3, "Duke", null, "a man with a gryphon's wings", "After a thousand years I shall return to the Seventh Throne."],
+    ["Procel", "L", "fallen", 28, 8, 3, 6, 9, 3, "Duke", "Powers", "an angel"],
+    ["Murmur", "U", "fallen", 30, 8, 3, 7, 10, 3, "Duke", "Thrones", "a soldier riding a gryphon, a duke's crown on his head"],
+    ["Gaap", "P", "fallen", 32, 9, 3, 8, 11, 3, "President", "Powers", "a man, going before four great kings"],
+    ["Amy", "Y", "fallen", 30, 9, 3, 8, 11, 3, "President", null, "a flaming fire", "I shall return to my throne."],
+    ["Purson", "O", "fallen", 44, 10, 4, 9, 12, 2, "King", "Virtues", "a man with a lion's face, a viper in his hand, riding a bear, trumpets sounding before him"],
+    ["Beleth", "E", "fallen", 46, 11, 4, 9, 12, 2, "King", "Powers", "a king on a pale horse, with trumpets and every kind of music before him"],
+    ["Paimon", "I", "fallen", 48, 11, 5, 9, 12, 2, "King", "Dominations", "a man on a dromedary, a glorious crown on his head"],
+    ["Asmoday", "D", "fallen", 54, 13, 5, 9, 12, 1, "King", null, "three heads, a bull's, a man's and a ram's, with a serpent's tail, riding a dragon and carrying a lance"],
+    ["Belial", "B", "fallen", 52, 12, 5, 9, 12, 1, "King", "First", "a beautiful angel sitting in a chariot of fire"]
+  ].map((a) => ({ n: a[0], g: a[1], k: a[2], hp: a[3], at: a[4], df: a[5], lo: a[6], hi: a[7], w: a[8], rank: a[9], ordo: a[10], look: a[11], hope: a[12] }));
+  const WATCHERS = [
+    { n: "Azazel", look: "bound hand and foot under rough and jagged rocks, his face covered so that he may not see light", art: "the making of swords and knives, shields and breastplates",
+      gift() { G.P.at += 3; return "Your hands know now how to hurt. They will not unlearn it."; } },
+    { n: "Shemihazah", look: "chained among the roots of the mountain, who led two hundred down by an oath", art: "enchantments and the cutting of roots",
+      gift() { G.P.mhp += 12; G.P.hp += 12; return "You know now which root binds a thing together. You bind yourself."; } },
+    { n: "Penemue", look: "chained, his fingers black", art: "writing with ink and paper, by which many have gone astray from eternity to eternity",
+      gift() { G.mems.push("your name, written on your arm"); return "He writes your name on your arm. You can read it even when you do not know it."; } }
+  ];
+  const MEMS = ["a street in summer", "a song someone sang to you", "the taste of bread", "the face of the one who loved you", "what you did to come here", "the sound of your own voice", "your name"];
+  const SHADES = [
+    "The shade asks whether it is the seventh day yet. Someone told it there is rest on the seventh day. It has been asking for a long time.",
+    "The shade says a man came through the gates once, and the gates broke, and he took the oldest ones out by the hand. It was standing just too far back.",
+    "The shade asks you its name. You do not know it. It nods, as though that settles something.",
+    "The shade says there is a great gulf fixed, and that it has seen across. It will not say what it saw.",
+    "The shade wants one drop of water for its tongue. It does not expect you to have one.",
+    "'In death there is no remembrance of thee,' the shade says, to no one. 'In the grave who shall give thee thanks?'",
+    "'The dead praise not the Lord,' the shade says, 'neither any that go down into silence.' It seems to be explaining something."
+  ];
+  const PRAYERS = [
+    "You pray. The words leave you and go nowhere.",
+    "You pray. Nothing answers.",
+    "'Wilt thou shew wonders to the dead? Shall the dead arise and praise thee?' Nothing answers.",
+    "'Shall thy wonders be known in the dark? And thy righteousness in the land of forgetfulness?' Nothing answers.",
+    "You pray. You are not refused. There is no one here to refuse you."
+  ];
+  const RELICS = ["a coin that was laid on someone's eyes", "a crust of bread", "a lock of hair tied with thread", "a letter, never opened", "a child's shoe", "a key to a door that is somewhere else"];
+  const SCRAPS = ["A kitchen.", "A dog.", "Rain on a window.", "A hand on its shoulder.", "A field.", "Someone laughing in another room."];
+
+  const S = () => STRATA[G.f];
+  const say = (t) => { if (G.ail.deaf > 0) { if (G.log[G.log.length - 1] === "…") return; t = "…"; } G.log.push(t); if (G.log.length > 4) G.log.shift(); };
+  const mobAt = (x, y) => G.mobs.find((m) => m.x === x && m.y === y);
+  const thingAt = (x, y) => G.items.find((m) => m.x === x && m.y === y);
+  const allies = () => G.mobs.filter((m) => m.ally);
+  const open = (x, y) => x >= 0 && y >= 0 && x < W && y < H && G.map[y][x] !== "#";
+  const free = (x, y) => open(x, y) && !mobAt(x, y) && !(G.P.x === x && G.P.y === y);
+  const price = (m) => m.rank === "King" ? 0 : Math.round((m.rank === "Duke" ? 40 : 25) * ((ORDO[m.ordo] || {}).half ? .5 : 1));
+
+  function flood(sx, sy) {
+    const d = new Int16Array(W * H).fill(-1), q = [sy * W + sx]; d[q[0]] = 0;
+    for (let h = 0; h < q.length; h++) { const c = q[h], x = c % W, y = c / W | 0;
+      for (const [dx, dy] of D4) { const n = (y + dy) * W + x + dx; if (open(x + dx, y + dy) && d[n] < 0) { d[n] = d[c] + 1; q.push(n); } } }
+    return d;
   }
-  function masonry(g, w, h) {            // courses in 6 : 8 : 9 : 12
-    let y = 0, n = 0; g.globalAlpha = .55;
-    for (const k of [12, 9, 8, 6, 12, 9, 8, 6]) { const ch = k * h / 70; g.strokeRect(-2, y, w + 4, ch); for (let x = (n % 2) * 21; x < w; x += 42) { g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + ch); g.stroke(); } y += ch; n++; }
-    g.globalAlpha = 1;
+  function spot() {
+    for (let i = 0; i < 5000; i++) { const x = ri(1, W - 2), y = ri(1, H - 2);
+      if (G.map[y][x] === S().fl && free(x, y) && !thingAt(x, y) && !G.traps.has(y * W + x) && Math.abs(x - G.P.x) + Math.abs(y - G.P.y) > 4) return [x, y]; }
+    return null;
   }
-  const EMBLEM = [
-    (g) => { g.strokeRect(46, 52, 6, 40); g.strokeRect(76, 52, 6, 40); g.beginPath(); g.arc(64, 52, 18, Math.PI, 0); g.stroke(); },
-    (g) => { for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(64, 62, 8 + i * 8, i * 2.1, i * 2.1 + 4); g.stroke(); } },
-    (g) => { for (let i = 0; i < 9; i++) { g.beginPath(); g.moveTo(40 + i * 6, 40 + (i % 3) * 5); g.lineTo(37 + i * 6, 58 + (i % 3) * 5); g.stroke(); } for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(50 + i * 14, 78, 5, 0, 7); g.stroke(); } },
-    (g) => { g.beginPath(); g.arc(46, 62, 18, -1.57, 1.57); g.stroke(); g.beginPath(); g.arc(82, 62, 18, 1.57, 4.71); g.stroke(); g.beginPath(); g.arc(64, 62, 5, 0, 7); g.fill(); },
-    (g) => { for (let j = 0; j < 4; j++) { g.beginPath(); for (let x = 36; x <= 92; x += 2) g.lineTo(x, 48 + j * 9 + 3 * Math.sin(x / 5 + j)); g.stroke(); } },
-    (g) => { g.strokeRect(42, 62, 44, 22); g.beginPath(); g.moveTo(40, 60); g.lineTo(84, 48); g.stroke(); for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(50 + i * 9, 60); g.quadraticCurveTo(46 + i * 9, 50, 52 + i * 9, 42); g.stroke(); } },
-    (g) => { for (const r of [8, 17, 26]) { g.beginPath(); g.arc(64, 62, r, 0, 7); g.stroke(); } },
-    (g) => { for (let r = 0; r < 4; r++) for (let i = 0; i <= r; i++) { g.beginPath(); g.arc(64 + (i - r / 2) * 14, 40 + r * 13, 3.2, 0, 7); g.fill(); } },
-    (g) => { g.beginPath(); g.moveTo(34, 50); for (const [x, y] of [[48, 66], [56, 52], [70, 74], [80, 56], [94, 70]]) g.lineTo(x, y); g.stroke(); g.beginPath(); g.moveTo(56, 52); g.lineTo(52, 36); g.moveTo(70, 74); g.lineTo(76, 90); g.stroke(); }];
-  const WALL = CIRCLES.map((_, L) => tex(128, 128, (g, w, h) => { masonry(g, w, h); g.fillStyle = "#000"; g.beginPath(); g.arc(64, 62, 34, 0, 7); g.fill(); g.stroke(); g.fillStyle = "#fff"; EMBLEM[L](g); }));
-  const PAR = tex(128, 128, (g, w) => { g.fillRect(0, 0, w, 10); g.globalAlpha = .5; for (let x = 0; x < w; x += 16) g.strokeRect(x, 14, 16, 120); });
-  const plate = (name, sub, crown) => tex(128, 128, (g, w, h) => {
-    masonry(g, w, h); g.fillStyle = "#000"; g.fillRect(6, 36, 116, 60); g.strokeRect(6, 36, 116, 60); g.strokeRect(10, 40, 108, 52); g.fillStyle = "#fff";
-    if (crown) { g.beginPath(); g.moveTo(50, 60); g.lineTo(50, 48); g.lineTo(57, 55); g.lineTo(64, 45); g.lineTo(71, 55); g.lineTo(78, 48); g.lineTo(78, 60); g.closePath(); g.stroke(); }
-    g.font = "bold " + (name.length > 10 ? 12 : 16) + "px Palatino, 'Book Antiqua', Georgia, serif"; g.fillText(name, 64, crown ? 78 : 70);
-    if (sub) { g.font = "bold 9px Palatino, Georgia, serif"; g.fillText(sub, 64, 89); }
-  });
-  const KING = [plate("ORIENS", "EAST", 1), plate("AMAYMON", "SOUTH", 1), plate("PAIMON", "WEST", 1), plate("EGIN", "NORTH", 1)];
-  const SENATOR = ["ORMELL", "TEYGRA", "DANALL", "SALERICA", "ASMOE", "PASCARI", "BOELL"].map((n) => plate(n, "SENATOR"));
-  const DEVIL = ["LUCIPHER", "BELLZEBUB", "SATAN"].map((n) => plate(n, ""));
-  const EMPEROR = plate("TANTAVALERION", "EMPEROR");
-  const GATETEX = tex(256, 128, (g, w, h) => {
-    masonry(g, w, h); g.fillStyle = "#000"; g.beginPath(); g.moveTo(24, 128); g.lineTo(24, 60); g.arc(128, 60, 104, Math.PI, 0); g.lineTo(232, 128); g.fill(); g.stroke();
-    g.beginPath(); g.moveTo(34, 128); g.lineTo(34, 62); g.arc(128, 62, 94, Math.PI, 0); g.lineTo(222, 128); g.stroke(); g.fillStyle = "#fff";
-    g.beginPath(); g.moveTo(128, 0); g.lineTo(128, 128); g.globalAlpha = .5; g.stroke(); g.globalAlpha = 1;
-    g.fillStyle = "#000"; g.fillRect(48, 22, 160, 78); g.fillStyle = "#fff";
-    g.font = "bold 12px Palatino, 'Book Antiqua', Georgia, serif"; g.fillText("LASCIATE OGNE SPERANZA", 128, 40); g.fillText("VOI CH'INTRATE", 128, 57);
-    g.font = "bold 8.5px Palatino, Georgia, serif"; g.fillText("BELIALL · MALEUS · MALCRANUS", 128, 82); g.fillText("KEEPERS OF THE GATE", 128, 94);
-  });
-  const STARS = tex(256, 128, (g) => { for (let i = 0; i < 70; i++) { g.globalAlpha = .4 + .6 * Math.random(); g.fillRect(Math.random() * 256, Math.random() * 96, 1.6, 1.6); } g.globalAlpha = 1; g.font = "bold 9px Palatino, Georgia, serif"; g.fillText("E QUINDI USCIMMO A RIVEDER LE STELLE", 128, 116); });
+  function spawn(kin, at) {
+    if (!at) return null;
+    const m = Object.assign({}, kin, { mhp: kin.hp, x: at[0], y: at[1], ally: false, spoken: false, stun: 0, hostile: kin.k !== "shade" && kin.k !== "watcher" });
+    G.mobs.push(m); return m;
+  }
 
-  /* ---- the shapes of the condemned: four frames each, black bodies in white line ---- */
-  const SHAPE = {
-    stele: (g) => { g.beginPath(); g.moveTo(16, 63); g.lineTo(16, 20); g.arc(32, 20, 16, Math.PI, 0); g.lineTo(48, 63); g.closePath(); g.fill(); g.stroke(); g.lineWidth = 1; for (let y = 24; y < 58; y += 6) { g.beginPath(); g.moveTo(22, y); g.lineTo(42 - (y % 12 ? 0 : 7), y); g.stroke(); } g.beginPath(); g.arc(32, 13, 3, 0, 7); g.stroke(); },
-    shade: (g, f) => { const s = [0, 2, 0, -2][f]; g.beginPath(); g.moveTo(32 + s, 3); g.quadraticCurveTo(54, 30, 50, 63); g.lineTo(14, 63); g.quadraticCurveTo(10, 30, 32 + s, 3); g.fill(); g.stroke(); g.beginPath(); g.ellipse(32 + s / 2, 20, 6, 8, 0, 0, 7); g.stroke(); g.beginPath(); g.ellipse(32, 42, 19, 5, 0, 0, 7); g.stroke(); g.beginPath(); g.ellipse(32, 50, 19, 5, 0, 0, 7); g.stroke(); },
-    weight: (g, f) => { g.beginPath(); g.arc(40, 40, 21, 0, 7); g.fill(); g.stroke(); const a = f * .8; g.beginPath(); g.moveTo(40 - 21 * Math.cos(a), 40 - 21 * Math.sin(a)); g.lineTo(40 + 21 * Math.cos(a), 40 + 21 * Math.sin(a)); g.moveTo(40 + 21 * Math.sin(a), 40 - 21 * Math.cos(a)); g.lineTo(40 - 21 * Math.sin(a), 40 + 21 * Math.cos(a)); g.stroke(); g.beginPath(); g.moveTo(4, 63); g.lineTo(14, 30 + (f % 2)); g.lineTo(22, 40); g.lineTo(16, 63); g.closePath(); g.fill(); g.stroke(); g.beginPath(); g.arc(13, 24 + (f % 2), 4, 0, 7); g.fill(); g.stroke(); },
-    flame: (g, f) => { const k = [0, 4, -3, 2][f]; g.beginPath(); g.moveTo(32, 62); g.bezierCurveTo(8, 50, 20 + k, 30, 24 - k, 4); g.bezierCurveTo(30, 18, 30, 24, 33, 28); g.bezierCurveTo(36, 22, 38 + k, 14, 42 + k, 8); g.bezierCurveTo(46, 30, 56 - k, 50, 32, 62); g.fill(); g.stroke(); g.beginPath(); g.moveTo(32, 56); g.bezierCurveTo(22, 48, 28 + k, 40, 31, 34); g.bezierCurveTo(36, 42, 42, 48, 32, 56); g.stroke(); },
-    serpent: (g, f) => { const path = () => { g.beginPath(); for (let y = 62; y >= 12; y -= 2) g.lineTo(32 + (6 + (62 - y) * .22) * Math.sin(y / 7 + f * 1.57), y); }; g.lineWidth = 9; g.strokeStyle = "#fff"; path(); g.stroke(); g.lineWidth = 5.5; g.strokeStyle = "#000"; path(); g.stroke(); g.strokeStyle = "#fff"; g.lineWidth = 1.5; const hx = 32 + 17 * Math.sin(12 / 7 + f * 1.57); g.beginPath(); g.moveTo(hx - 8, 12); g.lineTo(hx, 1); g.lineTo(hx + 8, 12); g.closePath(); g.fill(); g.stroke(); g.beginPath(); g.moveTo(hx, 1); g.lineTo(hx - 3, -4); g.moveTo(hx, 1); g.lineTo(hx + 3, -4); g.stroke(); },
-    ice: (g, f) => { g.beginPath(); g.arc(32, 40, 13, Math.PI, 0); g.fill(); g.stroke(); g.beginPath(); g.moveTo(21, 33); g.lineTo(13, 14); g.lineTo(27, 29); g.closePath(); g.fill(); g.stroke(); g.beginPath(); g.moveTo(43, 33); g.lineTo(51, 14); g.lineTo(37, 29); g.closePath(); g.fill(); g.stroke(); g.beginPath(); g.moveTo(0, 42); for (const [x, y] of [[9, 38], [17, 44], [26, 40], [38, 43], [47, 38], [56, 44], [64, 40], [64, 64], [0, 64]]) g.lineTo(x, y); g.closePath(); g.fill(); g.stroke(); g.lineWidth = 1; g.beginPath(); g.moveTo(17, 44); g.lineTo(22, 58); g.moveTo(38, 43); g.lineTo(34, 60); g.moveTo(47, 38); g.lineTo(52, 56); g.stroke(); g.fillRect(8 + f * 14, 50, 2, 2); }
-  };
-  const SIZE = { stele: [1.25, 0], shade: [1.3, 0], weight: [1.05, 0], flame: [1.15, .12], serpent: [1.25, 0], ice: [.85, 0] };
-  const FRAMES = {};
-  for (const k in SHAPE) FRAMES[k] = [0, 1, 2, 3].map((f) => {
-    const c = document.createElement("canvas"); c.width = c.height = 64; const g = c.getContext("2d");
-    g.fillStyle = "#000"; g.strokeStyle = "#fff"; g.lineWidth = 1.8; g.lineJoin = "round"; SHAPE[k](g, f);
-    const d = g.getImageData(0, 0, 64, 64).data, o = new Uint8Array(4096);
-    for (let i = 0; i < 4096; i++) o[i] = d[i * 4 + 3] < 90 ? 0 : Math.max(1, d[i * 4]);   // 0 is nothing; 1 is the black body
-    return o;
-  });
-
-  /* ---- the ground plan ---- */
-  const spots = [], sprites = [];
-  for (let L = 0; L < 9; L++) {
-    const ox = L * S;
-    for (let ly = 0; ly < S; ly++) for (let lx = 0; lx < S; lx++) {
-      const r = Math.max(Math.abs(lx - C), Math.abs(ly - C)), c = at(ox + lx, ly);
-      T[c] = WALL[L];
-      if (r <= 4) M[c] = 3; else if (r === 5) { M[c] = 2; T[c] = PAR; } else if (r <= 7) M[c] = 0;
+  /* A stratum is made when you come down into it and not before. Rooms are joined in a
+     line and then joined again, so that there is more than one way round (loops). */
+  function gen() {
+    const st = S(), P = G.P, with_ = allies();
+    for (;;) {
+      const m = [], rooms = [];
+      for (let y = 0; y < H; y++) m.push(Array(W).fill("#"));
+      const carve = (x, y, c) => { if (x > 0 && y > 0 && x < W - 1 && y < H - 1) m[y][x] = c || st.fl; };
+      if (st.open) { for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) carve(x, y); rooms.push({ cx: 8, cy: H >> 1 }); }
+      else {
+        for (let i = 0; i < 80 && rooms.length < 9; i++) {
+          const w = ri(5, 12), h = ri(3, 6), x = ri(1, W - w - 2), y = ri(1, H - h - 2);
+          if (rooms.some((r) => x <= r.x + r.w + 1 && x + w + 1 >= r.x && y <= r.y + r.h + 1 && y + h + 1 >= r.y)) continue;
+          rooms.push({ x, y, w, h, cx: x + (w >> 1), cy: y + (h >> 1) });
+          for (let yy = y; yy < y + h; yy++) for (let xx = x; xx < x + w; xx++) carve(xx, yy, st.haz && rnd() < st.haz[1] ? st.haz[0] : st.fl);
+        }
+        if (rooms.length < 4) continue;
+        rooms.sort((a, b) => a.cx - b.cx);
+        const dig = (x, y) => { if (m[y][x] === "#") carve(x, y); };
+        const link = (a, b) => { let x = a.cx, y = a.cy; const turn = rnd() < .5;
+          for (let leg = 0; leg < 2; leg++) { if ((leg === 0) === turn) while (x !== b.cx) { dig(x, y); x += Math.sign(b.cx - x); } else while (y !== b.cy) { dig(x, y); y += Math.sign(b.cy - y); } } };
+        for (let i = 1; i < rooms.length; i++) link(rooms[i - 1], rooms[i]);
+        for (let i = 0; i < 3; i++) link(pick(rooms), pick(rooms));
+        if (st.river) { let x0 = ri(22, 34); for (let y = 1; y < H - 1; y++) { x0 = Math.max(18, Math.min(38, x0 + ri(-1, 1))); for (let k = 0; k < 3; k++) carve(x0 + k, y, "~"); } }
+      }
+      G.map = m; G.items = []; G.mobs = []; G.marks = new Map(); G.rev = []; G.traps = new Map();
+      G.seen = new Uint8Array(W * H); G.vis = new Uint8Array(W * H); G.glow = new Float32Array(W * H); G.far = new Set(); G.born = now();
+      P.x = G.sx = rooms[0].cx; P.y = G.sy = rooms[0].cy; m[P.y][P.x] = st.fl;
+      if (!st.open) {
+        const d = flood(P.x, P.y), far = rooms.slice(1).sort((a, b) => d[b.cy * W + b.cx] - d[a.cy * W + a.cx])[0];
+        if (d[far.cy * W + far.cx] < 12) continue;
+        m[far.cy][far.cx] = ">";
+      }
+      break;
     }
-    T[at(ox + C + 8, C)] = KING[0]; T[at(ox + C, C + 8)] = KING[1]; T[at(ox + C - 8, C)] = KING[2]; T[at(ox + C, C - 8)] = KING[3];
-    if (L === 5) [9, 10, 11, 12, 14, 15, 16].forEach((lx, i) => T[at(ox + lx, C + 8)] = SENATOR[i]);
-    const re = pick([9, 10, 11, 16, 17]), rw = pick([9, 10, 11, 15, 16, 17]), cn = pick([C - 4, C + 4]), cs = pick([C - 5, C + 5]);
-    const le = 2 + Math.floor(rnd() * 3), lw = 2 + Math.floor(rnd() * 3), ln = 2 + Math.floor(rnd() * 3), ls = 2 + Math.floor(rnd() * 3);
-    for (let i = 0; i <= le; i++) M[at(ox + 21 + i, re)] = 0;
-    for (let i = 0; i <= lw; i++) M[at(ox + 5 - i, rw)] = 0;
-    for (let i = 0; i <= ln; i++) M[at(ox + cn, 5 - i)] = 0;
-    for (let i = 0; i <= ls; i++) M[at(ox + cs, 21 + i)] = 0;
-    spots[L] = { east: [ox + 21 + le, re], west: [ox + 5 - lw, rw],
-      rest: [[ox + cn, 5 - ln], [ox + cs, 21 + ls], [ox + C - 7, C - 3], [ox + C + 3, C - 7], [ox + C - 3, C + 7], [ox + C + 7, C + 4], [ox + C - 7, C + 3], [ox + C - 3, C - 7]] };
-    if (L % 2) { const fx = ox + pick([C + 1, C + 2]); M[at(fx, C + 6)] = M[at(fx, C + 7)] = 4; }   // a fissure to leap
-    for (const lx of [C + 6, C + 7]) {       // the seam: one full turn sunwise is one circle down
-      link(ox + lx, C, 1, (L < 8 ? ox + S : EXIT * S) + lx, C + 1);
-      link(ox + lx, C + 1, 3, (L > 0 ? ox - S : GATE * S) + lx, C);
+    const mark = (g, text) => { const at = spot(); if (at) { G.map[at[1]][at[0]] = g; G.marks.set(at[1] * W + at[0], text); } };
+    (st.marks || []).forEach((t) => mark("*", t));
+    if (st.altar) mark("_", "An altar, thrown down and put to another use. Those who are bound to you could be made one here (L).");
+    if (st.tree) mark("T", "The tree. You eat, because you are empty, and it boils in the belly like molten brass.");
+    if (G.f === 9) for (let i = 0; i < 7; i++) { const at = spot(); if (at) { G.map[at[1]][at[0]] = "*"; G.marks.set(at[1] * W + at[0], "One of the seven stars, bound and burning. It did not come forth at its appointed time."); G.far.add(at[1] * W + at[0]); } }
+    kindle();
+    if (st.heads) for (let i = 0; i < 9; i++) mark("o", "A face under the ice. You have trodden on it. It curses you by a name that is not yours.");
+    TABLETS.forEach((t, i) => { if (t.f === G.f) { const at = spot(); if (at) G.items.push({ x: at[0], y: at[1], g: "=", tab: i }); } });
+    if (!st.open) {
+      const drop = (k, g) => { const at = spot(); if (at) G.items.push({ x: at[0], y: at[1], g, k }); };
+      drop(0, '"'); if (rnd() < .75) drop(0, '"'); if (rnd() < .4) drop(1, "!"); if (rnd() < .45) drop(2, "?");
+      TRAPS.forEach((t, k) => { if (t.f === G.f) for (let i = G.f === 11 ? 2 : ri(2, 3); i > 0; i--) { const at = spot(); if (at) G.traps.set(at[1] * W + at[0], { k, seen: false }); } });
+      for (let i = Math.max(0, 4 - (G.f >> 1)); i > 0 && G.f < 7; i--) spawn(KIN[0], spot());
+      const pool = []; KIN.forEach((k) => { if (k.lo <= G.f + 1 && G.f + 1 <= k.hi) for (let i = 0; i < k.w; i++) pool.push(k); });
+      for (let i = 3 + (G.f >> 1); i > 0 && pool.length; i--) {
+        const k = pick(pool); if (k.k === "fallen" && G.mobs.concat(with_).some((o) => o.n === k.n)) continue;   // each of the fallen is one, not a kind
+        spawn(k, spot());
+      }
+      if (G.f === 9) WATCHERS.forEach((w) => spawn({ n: w.n, g: "W", k: "watcher", hp: 99, at: 0, df: 9, w }, spot()));
+      if (G.f === 11) spawn({ n: "Abaddon", g: "A", k: "servant", hp: 90, at: 13, df: 5, slow: 1 }, spot());
     }
+    with_.forEach((a) => { for (const [dx, dy] of D4.concat([[1, 1], [-1, -1], [1, -1], [-1, 1], [2, 0], [0, 2], [-2, 0], [0, -2]])) if (free(P.x + dx, P.y + dy)) { a.x = P.x + dx; a.y = P.y + dy; G.mobs.push(a); break; } });
   }
-  const fold = 2 + Math.floor(rnd() * 3);    // side passages open into another circle
-  for (let L = 0; L < 9; L++) { const a = spots[L].east, b = spots[(L + fold) % 9].west; link(a[0], a[1], 0, b[0], b[1]); link(b[0], b[1], 2, a[0], a[1]); }
-  { // the Gate, shut behind you
-    const ox = GATE * S;
-    for (let ly = 8; ly <= C; ly++) for (let lx = 17; lx <= 22; lx++) M[at(ox + lx, ly)] = 0;
-    for (let i = 0; i < MW * MH; i++) if (i % MW >= ox && i % MW < ox + S) T[i] = WALL[0];
-    T[at(ox + 19, 7)] = T[at(ox + 20, 7)] = GATETEX; TS[at(ox + 20, 7)] = 1;
-    for (const lx of [C + 6, C + 7]) link(ox + lx, C, 1, lx, C + 1);
-    spots[-1] = { rest: [[ox + 17, 9], [ox + 22, 9], [ox + 17, 11], [ox + 22, 11], [ox + 17, 13], [ox + 22, 13]] };
-  }
-  { // the way out, past the centre
-    const ox = EXIT * S;
-    for (let i = 0; i < MW * MH; i++) if (i % MW >= ox) T[i] = WALL[8];
-    for (let ly = C + 1; ly <= 19; ly++) M[at(ox + 19, ly)] = M[at(ox + 20, ly)] = 0;
-    T[at(ox + 19, 20)] = T[at(ox + 20, 20)] = STARS; TS[at(ox + 19, 20)] = 1;
-    DEVIL.forEach((t, i) => T[at(ox + 18, 15 + i)] = t); T[at(ox + 21, 16)] = EMPEROR;
-    for (const lx of [C + 6, C + 7]) link(ox + lx, C + 1, 3, 8 * S + lx, C);
-  }
-  for (const st of ["vas", "index"]) REGISTRUM[st].records.forEach((r, n) => {
-    const fm = FORM[r.kind] || ["shade", 0], list = spots[fm[1]].rest, p = list.shift();
-    if (!p) return;
-    const c = at(p[0], p[1]); M[c] = 5; SP[c] = sprites.length;
-    sprites.push({ x: p[0] + .5, y: p[1] + .5, form: fm[0], store: st, r, n, seen: false });
-  });
 
-  /* ---- the eye ---- */
-  const cv = $("hell"), g = cv.getContext("2d");
-  let W = 480, H = 270, img, buf;
-  const P = { x: GATE * S + 20, y: 11.5, a: -Math.PI / 2, z: .55, vz: 0 };
-  const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], WH = 1.7, PL = .72, EYE = .55;
-  let target = null, reading = false, on = false, last = 0;
-  const keys = new Set();
-  function size() { H = 400; W = Math.max(480, Math.min(900, Math.round(H * innerWidth / innerHeight / 2) * 2)); cv.width = W; cv.height = H; img = g.createImageData(W, H); buf = new Float32Array(W * H); for (let i = 3; i < img.data.length; i += 4) img.data[i] = 255; }
-  const pass = (x, y) => { if (x < 0 || y < 0 || x >= MW || y >= MH) return false; const m = M[at(x, y)]; return m === 0 || (m === 4 && P.z > EYE + .12); };
-  function move(dx, dy) {
-    for (const [ax, d] of [[0, dx], [1, dy]]) {
-      if (!d) continue;
-      const cx = Math.floor(P.x), cy = Math.floor(P.y), dir = ax ? (d > 0 ? 1 : 3) : (d > 0 ? 0 : 2);
-      const probe = (ax ? P.y : P.x) + d + Math.sign(d) * .24, pc = Math.floor(probe), here = ax ? cy : cx;
-      const pd = pc !== here ? portal.get(at(cx, cy) * 4 + dir) : null;
-      if (pc !== here && !pass(cx + DX[dir] + (pd ? pd[0] : 0), cy + DY[dir] + (pd ? pd[1] : 0))) continue;
-      if (ax) P.y += d; else P.x += d;
-      if (Math.floor(ax ? P.y : P.x) !== here) { const q = portal.get(at(cx, cy) * 4 + dir); if (q) { P.x += q[0]; P.y += q[1]; } }
+  function fov() {
+    const P = G.P, r = G.ail.blind > 0 ? 1 : Math.max(1, S().r - (G.mem < 15 ? 1 : 0)); G.vis.fill(0);
+    for (let y = Math.max(0, P.y - r); y <= Math.min(H - 1, P.y + r); y++) for (let x = Math.max(0, P.x - r); x <= Math.min(W - 1, P.x + r); x++) {
+      const dx = x - P.x, dy = y - P.y; if (dx * dx + dy * dy > r * r + r) continue;
+      const n = Math.max(Math.abs(dx), Math.abs(dy)); let ok = true;
+      for (let i = 1; i < n && ok; i++) if (G.map[Math.round(P.y + dy * i / n)][Math.round(P.x + dx * i / n)] === "#") ok = false;
+      if (ok) G.vis[y * W + x] = G.seen[y * W + x] = 1;
     }
   }
-  function where() { const b = Math.floor(P.x / S); return b === GATE ? -1 : b === EXIT ? 9 : b; }
-  function hud() {
-    const b = where();
-    $("locus").textContent = b < 0 ? "THE GATE" : b > 8 ? "THE WAY OUT" : "CIRCLE " + CIRCLES[b][0] + " · " + CIRCLES[b][1].toUpperCase();
-    $("sensus").textContent = b < 0 ? "It has shut behind you. The history of the Vessel stands here. Turn, and go down by the right hand." : b > 8 ? "Past the centre, to see the stars again." : CIRCLES[b][2];
-    $("found").textContent = sprites.filter((s) => s.seen).length + " of " + sprites.length + " records read · facing " + "ESWN"[(Math.round(P.a / (Math.PI / 2)) % 4 + 4) % 4];
-    $("prompt").textContent = target && !reading ? "E · read: " + explain(target.store, target.r).kind : "";
+
+  /* ---- snares ----
+     Twenty-five, each belonging to one stratum. They lie hidden in plain floor. A clear
+     memory notices them from one step away (the chance rises with Memoria); once noticed
+     they show as x and can be walked round. Each is sprung once. [S] for where each comes
+     from is in the README; [O] what each does in numbers. */
+  const near = () => { for (const [dx, dy] of D4.concat([[1, 1], [-1, -1], [1, -1], [-1, 1]])) if (free(G.P.x + dx, G.P.y + dy)) return [G.P.x + dx, G.P.y + dy]; return null; };
+  const kin = (n) => KIN.find((k) => k.n === n);
+  const around = (g, only) => { const P = G.P; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const c = G.map[P.y + dy][P.x + dx]; if (c === S().fl || (!only && (c === "^" || c === ","))) G.map[P.y + dy][P.x + dx] = g; } kindle(); };
+  const TRAPS = [
+    [0, "a snare", "The snares of death were laid here before you came. One closes on your foot.", () => { G.ail.held = 3; }],
+    [0, "the dust of forgetting", "Dust rises where you tread. It is what the forgotten are made of. You breathe it.", () => { G.mem -= 15; }],
+    [1, "a smooth pit", "The floor here is as smooth as the rest of it, and it tilts. You slide, and there is nothing to take hold of.", () => { descend(true); hurt(4); }],
+    [1, "a place where a voice carries", "A voice goes up from under your foot, crying out as the spirit of Abel cried, and it does not stop. Everything in the hollows knows where you are.", () => { G.mobs.forEach((m) => { if (m.hostile) m.hunt = true; }); }],
+    [2, "a buried fire", "The breath that kindles this place, like a stream of brimstone, comes up through the ground.", () => { around("^", true); G.map[G.P.y][G.P.x] = S().fl; kindle(); hurt(5); }],
+    [2, "a drumskin", "You have trodden on a drumskin stretched over a pit. All the drums of Tophet answer it. They were beaten so that no one should hear, and now you do not.", () => { G.ail.deaf = 20; }],
+    [3, "deep mire", "You sink in deep mire, where there is no standing.", () => { const have = [0, 1, 2].filter((k) => G.inv[k]); if (have.length) { G.inv[pick(have)]--; say("Something you carried goes down into it."); } G.ail.held = 2; }],
+    [3, "the pit of tumult", "The Pit of Tumult opens its noise under you. For a while no direction is where you left it.", () => { G.ail.conf = 8; }],
+    [4, "shackles", "A collar closes on your neck, and a chain runs out behind it seventy cubits long. Someone has hold of the other end.", () => { G.ail.held = 3; spawn(kin("one of the Zabaniya"), near()); }],
+    [4, "the scorching wind", "A wind of fire crosses the floor. It dries what it touches.", () => { if (G.inv[1]) { G.inv[1] = 0; say("Your water is gone."); } hurt(4); }],
+    [5, "the shadow of black smoke", "A shade of black smoke falls over you, neither cool nor of any use against the flame.", () => { G.ail.blind = 12; }],
+    [5, "a scalding spring", "Boiling water is poured over your head. What it touches comes away, and what is left of you is raw.", () => { G.ail.raw = 20; hurt(6); }],
+    [6, "an undercut bank", "The ground is hollow. It goes into the river and takes you with it: to the knees, to the navel.", () => { around("~"); hurt(4); }],
+    [6, "a hook", "A hook takes you by the tongue and lifts, the way they are hung here who spoke against the way of righteousness. When it lets go, your tongue is not your own.", () => { G.ail.mute = 25; hurt(3); }],
+    [7, "an open tomb", "The floor is a lid. It turns under you, and you are inside with the fire, and it closes.", () => { G.ail.held = 4; G.ail.burn = 4; }],
+    [7, "the sight of the Furies", "From the tower they cry for Medusa to come and make you stone. You look up. You should not have looked up.", () => { G.ail.stone = 5; }],
+    [8, "a triangle of art", "A triangle is drawn on the floor, of the kind a spirit is called into. You are standing in it. Something else has been called.", () => { const pool = KIN.filter((k) => k.k === "fallen" && k.lo <= 9 && k.hi >= 9 && !G.mobs.some((o) => o.n === k.n)); if (pool.length) spawn(pick(pool), near()); }],
+    [8, "a king's summons", "A trumpet sounds from one of the four quarters.", () => { const a = allies()[0]; if (a) { a.ally = false; a.spoken = a.met = true; say(a.n + " is called back by its king. It goes without looking at you."); } else if (G.inv[0]) { G.inv[0]--; say("The court takes tribute from the dead. It takes what you carried."); } else say("It is not sounded for you. Nothing here is."); }],
+    [9, "jagged rocks", "Rough and jagged rocks come down, as they were heaped on Azazel.", () => { G.ail.stone = 1; hurt(9); }],
+    [9, "a place without firm ground", "There is no firmly founded earth here. The ground you stood on is somewhere else now, and so are you. You do not know the way you came.", () => { const at = spot(); if (at) { G.P.x = at[0]; G.P.y = at[1]; } G.seen.fill(0); G.born = now(); }],
+    [10, "the wind of the wings", "A wind crosses the ice from the centre, from the wings that keep this lake frozen. It takes your feet from under you.", () => { const [dx, dy] = G.dir; while (free(G.P.x + dx, G.P.y + dy)) { G.P.x += dx; G.P.y += dy; } hurt(3); }],
+    [10, "a mouth in the ice", "A mouth under the ice fastens on you, as one head here gnaws another. Something long wakes beside it.", () => { spawn(kin("the worm that does not die"), near()); hurt(5); }],
+    [11, "the smoke of the pit", "Smoke comes up as the smoke of a great furnace, and out of the smoke come locusts.", () => { spawn(kin("a locust of the pit"), near()); spawn(kin("a locust of the pit"), near()); }],
+    [11, "a sting", "Something strikes you as a scorpion strikes a man. In those days men shall seek death, and shall not find it.", () => { G.ail.venom = 10; }],
+    [11, "a seal", "One of the seven seals closes over you. While it is shut, no remembrance of you is made anywhere. Some of that does not come back.", () => { G.mem -= 35; }]
+  ].map((a) => ({ f: a[0], n: a[1], say: a[2], fire: a[3] }));
+  function spring(k) { say(TRAPS[k].say); G.shake = now() + 200; TRAPS[k].fire(); }
+  function kindle() {                       // what burns lights what is beside it
+    G.glow.fill(0);
+    for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+      const c = G.map[y][x], p = c === "^" ? .3 : c === "~" && LOOK[G.f].ember ? .14 : G.far.has(y * W + x) ? .35 : 0;
+      if (p) for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if (dx || dy) G.glow[(y + dy) * W + x + dx] = Math.min(.5, G.glow[(y + dy) * W + x + dx] + p);
+    }
+  }
+
+  /* ---- what is lost ---- */
+  function forget(how) {
+    const lost = G.mems.shift(); spark("word", G.P.x, G.P.y, lost);
+    say(how ? how.replace("%", lost) : "You can no longer remember " + lost + ".");
+    if (!G.mems.length) end("shade");
+  }
+  function hurt(n, why) {
+    G.P.hp -= n; if (why) say(why);
+    if (G.P.hp > 0 || G.over) return;
+    say("You are torn apart. You are made whole again, so that it may go on."); G.shake = now() + 450; G.born = now();
+    forget(); G.P.hp = G.P.mhp;
+    if (!G.over && free(G.sx, G.sy)) { G.P.x = G.sx; G.P.y = G.sy; }
+  }
+  function strike(a, d) {
+    const you = d === G.P, n = Math.max(1, a.at + ri(0, 2) - d.df) + (you && G.ail.raw > 0 ? 2 : 0), seen = you || a === G.P || G.vis[d.y * W + d.x];
+    if (seen) spark("blow", d.x, d.y);
+    if (you) return hurt(n, cap(a.n) + " strikes you.");
+    d.hp -= n;
+    if (d.hp > 0) { if (a === G.P) say("You strike " + d.n + "."); return; }
+    G.mobs.splice(G.mobs.indexOf(d), 1);
+    if (d.k === "worm") { G.rev.push({ m: d, t: 25 }); if (seen) say("The worm lies still. It is not dead. It does not die."); }
+    else if (d.ally) say(d.n + " is unmade. It will gather itself again somewhere below, alone.");
+    else if (seen) say(a === G.P ? "You unmake " + d.n + ". Nothing dies here. It will be back." : a.n + " unmakes " + d.n + ".");
+    if (a === G.P || a.ally) { const P = G.P; P.xp += Math.round((d.mhp + 2 * d.at) / 3);
+      while (P.xp >= P.lv * 10) { P.xp -= P.lv * 10; P.lv++; P.mhp += 7; P.hp += 7; P.at++; if (P.lv % 2) P.df++; say("You harden. It is not strength. It is what is left when something has been burned off."); } }
+  }
+
+  /* ---- everything else takes its turn ---- */
+  function toward(m, tx, ty, away) {
+    let best = null, bd = Math.abs(m.x - tx) + Math.abs(m.y - ty);
+    for (const [dx, dy] of D4) { const x = m.x + dx, y = m.y + dy, d = Math.abs(x - tx) + Math.abs(y - ty); if (free(x, y) && (away ? d > bd : d < bd)) { bd = d; best = [x, y]; } }
+    if (best) { m.x = best[0]; m.y = best[1]; } return !!best;
+  }
+  function downhill(m, d, rise) {
+    const here = d[m.y * W + m.x]; let best = null, bv = here;
+    for (const [dx, dy] of D4) { const x = m.x + dx, y = m.y + dy, v = d[y * W + x]; if (v >= 0 && free(x, y) && (rise ? v > bv : v < bv)) { bv = v; best = [x, y]; } }
+    if (best) { m.x = best[0]; m.y = best[1]; }
+  }
+  const wander = (m) => { const [dx, dy] = pick(D4); if (free(m.x + dx, m.y + dy)) { m.x += dx; m.y += dy; } };
+  const beside = (a, b) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y) === 1;
+  function act(m, d) {
+    if (m.stun > 0) { m.stun--; return; }
+    if (m.k === "watcher" || (m.slow && G.turn % 2)) return;
+    const P = G.P, dp = d[m.y * W + m.x];
+    if (m.ally) {
+      const foe = G.mobs.filter((o) => o.hostile && Math.abs(o.x - m.x) + Math.abs(o.y - m.y) <= 5 && G.vis[o.y * W + o.x]).sort((a, b) => Math.abs(a.x - m.x) + Math.abs(a.y - m.y) - Math.abs(b.x - m.x) - Math.abs(b.y - m.y))[0];
+      if (foe && beside(foe, m)) strike(m, foe); else if (foe && toward(m, foe.x, foe.y)) return; else if (dp > 2) downhill(m, d);
+    } else if (m.hostile) {
+      const prey = beside(m, P) ? P : allies().find((a) => beside(a, m));
+      if (prey) strike(m, prey); else if (dp >= 0 && (m.hunt || dp <= 9)) downhill(m, d); else if (rnd() < .3) wander(m);
+    } else if (m.k === "shade" && G.torment >= 2 && dp >= 0 && dp < 6) downhill(m, d, true);
+    else if (rnd() < .4) wander(m);
+  }
+  function tick() {
+    if (G.over) return draw();
+    const P = G.P; G.turn++;
+    const d = flood(P.x, P.y);
+    for (const m of G.mobs.slice()) { if (G.mobs.includes(m)) act(m, d); if (G.over) return draw(); }
+    G.rev = G.rev.filter((r) => { if (--r.t > 0 || !free(r.m.x, r.m.y)) return true; r.m.hp = r.m.mhp; G.mobs.push(r.m); return false; });
+    const A = G.ail;
+    if (A.burn > 0) hurt(2, "The tomb burns.");
+    if (A.venom > 0 && P.hp > 1) P.hp = Math.max(1, P.hp - 2);
+    for (const k in A) if (A[k] > 0 && k !== "stone") A[k]--;
+    for (const [i, t] of G.traps) if (!t.seen && Math.abs(i % W - P.x) <= 1 && Math.abs((i / W | 0) - P.y) <= 1 && rnd() < .15 + G.mem / 200) { t.seen = true; say("You notice " + TRAPS[t.k].n + " before you tread on it."); }
+    if (G.turn % 5 === 0) G.mem--;
+    if (G.turn % 8 === 0) G.mem -= allies().length;
+    if (G.turn % 4 === 0 && P.hp < P.mhp) { P.hp++; if (!G.told.whole) { G.told.whole = 1; say("Your wounds close. It is not mercy. It is so that there will be more of you to hurt."); } }
+    if (G.mem < 45 && !G.told.way) { G.told.way = 1; say("You are losing the way you came."); }
+    if (G.mem >= 45) G.told.way = 0;
+    if (G.mem <= 0) { forget(); G.mem = 60; }
+    if (G.f === 12 && !G.over && ++G.dark >= 40) end("dark");
+    fov();
+    if (A.stone > 0 && !G.over) { A.stone--; return tick(); }          // stone does not get a turn
+    draw();
+  }
+
+  /* ---- what you do ---- */
+  function arrive() {
+    const P = G.P, tr = G.traps.get(P.y * W + P.x);
+    if (tr) { G.traps.delete(P.y * W + P.x); spring(tr.k); if (G.over) return; }
+    const c = G.map[P.y][P.x], it = thingAt(P.x, P.y), mk = G.marks.get(P.y * W + P.x);
+    if (c === "^") hurt(3, "You walk through fire. It does not consume. It only burns.");
+    else if (c === "~") hurt(2, S().river ? "You wade the river of fire." : "Boiling water.");
+    else if (c === ",") G.mem--;
+    else if (c === ">") say("A way down. There is no way up. (Enter)");
+    if (mk) say(mk);
+    if (it && it.tab != null) say("A tablet of the house, sealed and set down here. (E to read)");
+    else if (it) { G.items.splice(G.items.indexOf(it), 1); G.inv[it.k]++; say(["You take up " + pick(RELICS) + ". It was buried with someone.", "A drop of water, in a hollow of the rock. You take it up.", "A scrap with a name written on it: the name of an angel who did not fall."][it.k]); }
+  }
+  function step(dx, dy) {
+    if (G.ail.conf > 0 && rnd() < .6) [dx, dy] = pick(D4);
+    G.dir = [dx, dy];
+    const P = G.P, x = P.x + dx, y = P.y + dy, m = mobAt(x, y);
+    if (!open(x, y)) return;
+    if (G.ail.held > 0 && !(m && m.hostile)) { say("You are held fast."); return tick(); }
+    if (m && (m.ally || (!m.hostile && m.met))) { m.x = P.x; m.y = P.y; P.x = x; P.y = y; arrive(); }   // you can push past those who mean you no harm
+    else if (m && m.hostile) strike(P, m);
+    else if (m) { m.met = true; return talk(m); }
+    else { P.x = x; P.y = y; arrive(); }
+    tick();
+  }
+  function ask(lines, opts, art) {
+    dlg = opts; lectio.replaceChildren(...lines.map((t, i) => el(i ? "p" : "h3", null, t)));
+    if (art) lectio.prepend(el("pre", "effigies", art));
+    opts.forEach((o, i) => { const b = el("button", "optio", (i + 1) + "   " + o[0]); b.addEventListener("click", () => choose(i)); lectio.append(b); });
+    lectio.hidden = false;
+  }
+  function choose(i) { const o = dlg[i]; dlg = null; lectio.hidden = true; cv.focus(); if (o[1]) o[1](); else draw(); }
+  function talk(m) {
+    m = m || G.mobs.filter((o) => !o.ally && beside(o, G.P)).sort((a, b) => (b.k === "fallen") - (a.k === "fallen"))[0];
+    if (G.ail.mute > 0) { say("Your tongue is not your own."); return draw(); }
+    if (!m) { say("There is no one beside you to speak to."); return draw(); }
+    if (m.k === "shade") { say(pick(SHADES)); return tick(); }
+    if (m.k === "servant" || m.k === "worm") { say(m.k === "worm" ? "The worm has no ears." : cap(m.n) + " was sent. It does what it was told. It does not answer you."); return tick(); }
+    if (m.k === "watcher") {
+      const w = m.w;
+      return ask([w.n, "One of the Watchers, " + w.look + ". He taught the daughters of men " + w.art + ".", m.spoken ? "He has nothing more to teach you." : "\"I came down because I loved them,\" he says. \"Ask, and I will teach you as I taught them. It is what I am here for.\""],
+        m.spoken ? [["Leave him"]] : [["Learn what he taught (Torment)", () => { m.spoken = true; G.torment++; say(w.gift()); tick(); }], ["Leave him"]], effigy(m));
+    }
+    if (m.spoken) { say(m.n + " has nothing more to say to you."); return tick(); }
+    const lines = [m.n, m.n + (m.rank === "Earl" ? ", an " : ", a ") + m.rank + " of this place, in the shape of " + m.look + "."];
+    if (m.ordo === "First") lines.push("\"I was made next after Lucifer.\"");
+    else if (m.ordo) lines.push("\"I was of the Order of " + m.ordo + ".\"");
+    if (m.hope) lines.push("\"" + m.hope + "\" " + (m.n === "Amy" ? "The old book adds: which is impossible." : "It has been longer than that."));
+    lines.push(m.rank === "King" ? "A king does not walk with the dead for less than something you cannot spare." : "It waits to hear what you will say.");
+    const cost = price(m);
+    ask(lines, [[cost ? "Offer it " + cost + " of your Memoria" : "Offer it " + G.mems[0], () => parley(m, 0)], ["Plead with it", () => parley(m, 1)], ["Threaten it", () => parley(m, 2)], ["Kneel to it", () => parley(m, 3)], ["Turn away"]], effigy(m));
+  }
+  function parley(m, a) {
+    const o = ORDO[m.ordo] || {}, cost = price(m); let ok = false, angry = false;
+    if (a === 0) {
+      if (cost ? G.mem <= cost : G.mems.length < 2) { say("You do not remember enough to pay it."); return draw(); }
+      if (cost) G.mem -= cost; else forget(m.n + " takes % from you. You watch it go.");
+      ok = true;
+    } else {
+      let p = a === o.like ? .85 : a === o.hate ? 0 : o.odd ? .5 : .2;
+      p += (a === 2 ? .06 : a === 1 ? -.06 : 0) * G.torment; if (m.rank === "King") p *= .6;
+      ok = rnd() < p; angry = !ok && (a === o.hate || a === 2);
+    }
+    m.spoken = true;
+    if (ok && allies().length < 3) { m.ally = true; m.hostile = false;
+      say(pick([m.n + " will go down with you. Not out of pity. It wants to see how far the silence goes.", m.n + " falls in beside you. \"We called too,\" it says. \"For a long time.\"", m.n + " is bound to you. It was a servant once, and remembers how."])); }
+    else if (ok) { G.mobs.splice(G.mobs.indexOf(m), 1); G.inv[0]++; say(m.n + " will not serve beside so many. It leaves you something a dead man carried, and goes."); }
+    else if (angry) { m.hostile = true; say(a === 3 ? m.n + " was made to guard, not to be knelt to. It falls on you." : a === 1 ? m.n + " has heard pleading. It gives its verdict." : m.n + " has been threatened by better than you."); strike(m, G.P); }
+    else { m.hostile = false; say(m.n + " turns its face from you."); }
+    tick();
+  }
+  function devour() {
+    const m = G.mobs.find((o) => o.k === "shade" && beside(o, G.P));
+    if (!m) { say("There is nothing beside you weak enough."); return draw(); }
+    G.mobs.splice(G.mobs.indexOf(m), 1); G.mem = Math.min(100, G.mem + 30); G.torment++;
+    say("You fall on the shade and take what it still remembered. " + pick(SCRAPS) + " " + pick(SCRAPS) + " It is yours now. The shade does not know what it has lost.");
+    tick();
+  }
+  function pray() {
+    const a = allies()[0];
+    if (G.ail.mute > 0) say("You try to pray. Your tongue is not your own. It makes no difference to the answer.");
+    else if (G.f === 12) say("You open your mouth. You cannot remember who it was you used to ask.");
+    else if (G.prayed === 2 && a) say(a.n + " watches you pray. \"We tried that,\" it says.");
+    else say(PRAYERS[Math.min(G.prayed, PRAYERS.length - 1)]);
+    G.prayed++; tick();
+  }
+  function use(k) {
+    if (!G.inv[k]) { say("You have none."); return draw(); }
+    G.inv[k]--;
+    if (k === 0) { G.mem = Math.min(100, G.mem + 35); say("You hold what the dead carried, and for a while you remember more of what you were."); }
+    else if (k === 1) { G.P.hp = G.P.mhp; say("A drop of water on the tongue. It is what the rich man begged for and was not given."); }
+    else { say("You read out the name of " + pick(["Michael", "Gabriel", "Raphael", "Uriel"]) + ". The fallen who hear it cannot move. No one comes."); G.mobs.forEach((m) => { if (m.k === "fallen" && m.hostile && G.vis[m.y * W + m.x]) m.stun = 8; }); }
+    tick();
+  }
+  function legion() {
+    const a = allies();
+    if (G.map[G.P.y][G.P.x] !== "_") { say("That is done at an altar."); return draw(); }
+    if (a.length < 2) { say("It takes two who are bound to you."); return draw(); }
+    const [x, y] = a; G.mobs.splice(G.mobs.indexOf(y), 1);
+    x.mhp += y.mhp; x.hp += y.hp; x.at = Math.max(x.at, y.at) + 3; x.df = Math.max(x.df, y.df) + 1; x.n = "Legion"; x.g = "&";
+    say("Two go into the dark under the altar. One comes out. 'My name is Legion: for we are many.'"); tick();
+  }
+  function descend(fell) {
+    if (!fell && G.map[G.P.y][G.P.x] !== ">") { say("There is no way down here."); return draw(); }
+    const a = allies(); G.f++;
+    if (G.f === 12 && a.length) G.mobs = G.mobs.filter((m) => !m.ally);
+    gen(); say(fell ? "You fall a long way." : "You go down. When you turn round, the way up is not there."); say(S().say);
+    if (G.f === 12 && a.length) say(a.map((m) => m.n).join(" and ") + (a.length > 1 ? " stop" : " stops") + " at the edge. There is nothing here to rebel against. You go on alone.");
+    fov(); draw();
   }
   function read() {
-    if (reading) { reading = false; $("lectio").hidden = true; return; }
-    if (!target) return;
-    reading = true; target.seen = true; store = target.store;
-    const box = $("lectio"); box.hidden = false; detail(target.r, target.n, box);
-    box.prepend(el("p", "gist", explain(target.store, target.r).gist));
-    box.append(el("p", "close", "E or Esc · close"));
-    if (document.pointerLockElement) document.exitPointerLock();
+    const it = thingAt(G.P.x, G.P.y);
+    if (!it || it.tab == null) { say("There is nothing here to read."); return draw(); }
+    const t = TABLETS[it.tab], keep = store; store = t.s; detail(REGISTRUM[t.s].records[t.i], t.i, lectio); store = keep;
+    lectio.append(el("p", "close", "Any key lays the tablet down."));
+    lectio.hidden = false; reading = true; G.found.add(it.tab); draw();
   }
-  function frame(t) {
-    requestAnimationFrame(frame);
-    if (!on) return;
-    const dt = Math.min(.05, (t - last) / 1000 || 0); last = t;
-    if (!reading && depth === 1) {
-      const turn = (keys.has("ArrowLeft") ? -1 : 0) + (keys.has("ArrowRight") ? 1 : 0); P.a += turn * 2.2 * dt;
-      const f = (keys.has("KeyW") || keys.has("ArrowUp") ? 1 : 0) - (keys.has("KeyS") || keys.has("ArrowDown") ? 1 : 0), s = (keys.has("KeyD") ? 1 : 0) - (keys.has("KeyA") ? 1 : 0);
-      const v = 3.1 * dt, ca = Math.cos(P.a), sa = Math.sin(P.a);
-      move((ca * f - sa * s) * v, (sa * f + ca * s) * v);
-      if (keys.has("Space") && P.z <= EYE) P.vz = 2.5;
-      P.z += P.vz * dt; P.vz -= 7 * dt; if (P.z <= EYE) { P.z = EYE; P.vz = 0; }
-      if (where() === 9 && P.y > 18.4) { leave(); return; }
-    }
-    draw(t); hud();
+  function end(how) {
+    G.over = how;
+    const named = G.mems.some((m) => m.startsWith("your name"));
+    $("finis").textContent = how === "shade"
+      ? "You have forgotten that you were ever anything else.\n\nYou are one of the Rephaim now, the shades. You drift near the broken gates. Sometimes a soul comes down through them and asks you your name.\n\nEnter: another soul comes down."
+      : "There is no fire here, and no one to punish you.\nIt was never the fire.\n\n" +
+        (named ? "You still know your name. There is no one to say it to." : "You do not know what you were called. Nothing here calls.") +
+        (G.torment >= 3 ? "\n\nYou took what others remembered, so as to keep yourself. You kept it. It is all here with you." : "") +
+        "\n\nThis does not end. You cannot leave it. Only the one who holds the mirror can lower it.\n\nEnter: another soul comes down.";
+    $("finis").hidden = false; cv.hidden = true;
   }
-  function draw(t) {
-    const hor = H >> 1, K = H * .95, dx = Math.cos(P.a), dy = Math.sin(P.a), px = -dy * PL, py = dx * PL, fr = Math.floor(t / 170);
-    buf.fill(0);
-    for (let y = hor + 1; y < H; y++) {            // the floor
-      const d = P.z * K / (y - hor), fall = Math.min(1, 2 / (1 + .25 * d * d)) * 255;
-      let fx = P.x + d * (dx - px), fy = P.y + d * (dy - py); const sx = d * 2 * px / W, sy = d * 2 * py / W;
-      for (let x = 0, o = y * W; x < W; x++, fx += sx, fy += sy) {
-        const cx = Math.floor(fx), cy = Math.floor(fy), m = cx >= 0 && cy >= 0 && cx < MW && cy < MH ? M[cy * MW + cx] : 1;
-        if (m === 3 || m === 4) continue;
-        const u = fx - cx, w = fy - cy;
-        buf[o + x] = (u < .05 || w < .05 ? .62 : Math.abs(u - .5) + Math.abs(w - .5) < .07 ? .5 : .1) * fall;
-      }
-    }
-    target = null;
-    for (let x = 0; x < W; x++) {                  // the walls and what stands before them
-      const cam = 2 * x / W - 1, rx = dx + px * cam, ry = dy + py * cam, ddx = Math.abs(1 / rx), ddy = Math.abs(1 / ry);
-      let mx = Math.floor(P.x), my = Math.floor(P.y), ox = 0, oy = 0;
-      let sdx = rx < 0 ? (P.x - mx) * ddx : (mx + 1 - P.x) * ddx, sdy = ry < 0 ? (P.y - my) * ddy : (my + 1 - P.y) * ddy;
-      const lay = [];
-      for (let i = 0; i < 70; i++) {
-        let side, d;
-        if (sdx < sdy) { sdx += ddx; side = 0; d = rx > 0 ? 0 : 2; } else { sdy += ddy; side = 1; d = ry > 0 ? 1 : 3; }
-        const pd = portal.get((my * MW + mx) * 4 + d);
-        mx += DX[d]; my += DY[d]; if (pd) { mx += pd[0]; my += pd[1]; ox += pd[0]; oy += pd[1]; }
-        if (mx < 0 || my < 0 || mx >= MW || my >= MH) break;
-        const c = my * MW + mx, m = M[c];
-        if (m === 1 || m === 2) {
-          const perp = side ? sdy - ddy : sdx - ddx;
-          let u = side ? P.x + ox + perp * rx : P.y + oy + perp * ry; u -= Math.floor(u);
-          if ((!side && rx < 0) || (side && ry > 0)) u = 1 - u;
-          lay.push({ k: m, d: perp, u, c, side });
-          if (m === 1) break;
-        } else if (SP[c] >= 0) {
-          const s = sprites[SP[c]], qx = s.x - P.x - ox, qy = s.y - P.y - oy, dep = qx * dx + qy * dy;
-          if (dep > .15) { const u = (dep * cam * PL - (qx * px + qy * py) / PL) / .8 + .5; if (u >= 0 && u < 1) { lay.push({ k: 9, d: dep, u, s }); if (x === W >> 1 && dep < 2.6 && !target) target = s; } }
-        }
-      }
-      lay.sort((a, b) => b.d - a.d);
-      for (const L of lay) {
-        const d = Math.max(.05, L.d);
-        if (L.k === 9) {
-          const sz = SIZE[L.s.form], top = hor - (sz[1] + sz[0] - P.z) * K / d, bot = hor - (sz[1] - P.z) * K / d, tx = Math.floor(L.u * 64), F = FRAMES[L.s.form][(fr + L.s.n) % 4];
-          const fall = Math.min(1, 2.6 / (1 + .16 * d * d)) * 255;
-          for (let y = Math.max(0, Math.ceil(top)); y <= Math.min(H - 1, bot); y++) { const p = F[Math.min(63, Math.floor((y - top) / (bot - top) * 64)) * 64 + tx]; if (p) buf[y * W + x] = p === 1 ? 0 : p / 255 * fall; }
-          continue;
-        }
-        const wh = L.k === 2 ? .34 : WH, top = hor - (wh - P.z) * K / d, bot = hor + P.z * K / d, tx = TEX[T[L.c]];
-        const fall = Math.min(1, 2.6 / (1 + .2 * d * d)) * (L.side ? .78 : 1) * 255, tu = Math.min(tx.w - 1, Math.floor((TS[L.c] + L.u) / tx.span * tx.w));
-        for (let y = Math.max(0, Math.ceil(top)); y <= Math.min(H - 1, bot); y++) buf[y * W + x] = (.13 + .87 * tx.d[Math.min(tx.h - 1, Math.floor((y - top) / (bot - top) * tx.h)) * tx.w + tu] / 255) * fall;
-      }
-    }
-    const o = img.data;                            // black or white, nothing between
-    for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i++) o[i * 4] = o[i * 4 + 1] = o[i * 4 + 2] = buf[i] > BAYER[(y & 3) * 4 + (x & 3)] * 15 + 9 ? 242 : 0;
-    g.putImageData(img, 0, 0);
+
+  /* ---- the letters ----
+     [O] How it is drawn, after looking at how other games of letters do it:
+     after Brogue, every cell has its own slight shade (veins in the stone), light falls
+     off from the one who carries it, and fire and water never hold still; after Dwarf
+     Fortress, a cell has a ground as well as a letter (the walls are slabs, and those who
+     were sent are solid white with the letter cut out of them); after Caves of Qud, each
+     region keeps to its own few signs; after Cogmind, a blow, a loss and an arrival are
+     each shown by the letters themselves moving; after Stone Story, the figures you speak
+     with are drawn large, and there is one colour only. The one colour is fire. It is
+     gone below Dis, and nothing takes its place. The soul is its own lamp, and the lamp
+     is its memory: as that fails, the light shrinks and the way behind it rots. */
+  const g = cv.getContext("2d"), fx = [];
+  const FACE = '"Cascadia Mono", Consolas, "DejaVu Sans Mono", "Courier New", monospace';
+  let cw = 10, chh = 18, dirty = true, lastPaint = 0;
+  const hsh = (x, y, k) => { let n = Math.imul((x * 374761393 + y * 668265263 + k * 69069) | 0, 1274126177); n ^= n >>> 15; n = Math.imul(n, 2246822519); n ^= n >>> 13; return (n >>> 0) / 4294967296; };
+  /* each stratum's own signs: wall letters, how solid the wall's ground is, floor letters, whether fire still gives colour */
+  const LOOK = [
+    { wall: "#", slab: .16, fl: ".. ," }, { wall: "░▒", slab: .08, fl: "·. " }, { wall: "#%", slab: .14, fl: ".:'", ember: 1 },
+    { wall: "%&", slab: .1, fl: ".," }, { wall: "║", slab: .2, fl: "·." }, { wall: "§¶", slab: .08, fl: ".'", ember: 1 },
+    { wall: "#", slab: .14, fl: ". ", ember: 1 }, { wall: "█▓", slab: 0, fl: "+.", ember: 1, hot: 1 }, { wall: "╬", slab: .18, fl: "· " },
+    { wall: "§", slab: .04, fl: ". " }, { wall: "▓▒", slab: .2, fl: "─-_" }, { wall: ":;", slab: .05, fl: ". " }, { wall: " ", slab: 0, fl: " " }
+  ];
+  const EFFIGIES = {
+    bird: [" \\\\\\\\\\       /////", "  \\\\\\\\\\\\_^_//////", "   \\\\\\\\( v )////", "     \\\\\\) (///", "        \" \""],
+    beast: ["   /\\      /\\", "  /  \\____/  \\", "  | ()    () |", "   \\   \\/   /", "    \\ vvvv /", "     \\____/"],
+    rider: ["      _/\\_", "      (oo)", "     /|##|\\__", "   _/ |##|   \\___", "  /o  \\__/      /\\", "  \\_____________/ \\", "    ||      ||"],
+    angel: ["  \\\\\\   _   ///", "   \\\\\\ (_) ///", "    \\\\\\/|\\///", "     \\/ | \\/", "       / \\", "      /   \\"],
+    fire: ["      )", "     ) \\", "    / ) (", "   ( (   )", "    \\ ) /", "     `-'"],
+    man: ["     _/\\/\\_", "     \\____/", "     ( .. )", "     _\\__/_", "    /  ||  \\", "   /___||___\\"],
+    chained: ["   o========o", "    \\  __  /", "     \\(  )/", "      |##|", "   o==|##|==o", "      /  \\"]
+  };
+  const effigy = (m) => EFFIGIES[m.k === "watcher" ? "chained" : /fire$/.test(m.look) ? "fire" : /crow|raven|phoenix/.test(m.look) ? "bird" : /wolf/.test(m.look) ? "beast" : /riding|horse|dromedary/.test(m.look) ? "rider" : /angel|wings/.test(m.look) ? "angel" : "man"].join("\n");
+  const now = () => performance.now();
+  const spark = (k, x, y, s) => { fx.push({ k, x, y, s, t: now() }); if (fx.length > 40) fx.shift(); };
+
+  function size() {
+    const dpr = window.devicePixelRatio || 1;
+    chh = Math.max(8, Math.floor(Math.min(innerHeight * .56 / H, innerWidth * .86 / W / .6))); cw = Math.round(chh * .6);
+    cv.style.width = W * cw + "px"; cv.style.height = H * chh + "px"; cv.width = W * cw * dpr; cv.height = H * chh * dpr; dirty = true;
   }
-  function enter() { on = true; size(); P.x = GATE * S + 20; P.y = 11.5; P.a = -Math.PI / 2; P.z = EYE; reading = false; $("lectio").hidden = true; last = performance.now(); }
-  function leave() { on = depth > 0; if (document.pointerLockElement) document.exitPointerLock(); reading = false; $("lectio").hidden = true; travel(0, () => { on = false; $("glass").focus(); }); }
-  addEventListener("keydown", (e) => {
-    if (!on || scene !== "hell") return;
-    if (e.code === "KeyE" || (e.code === "Escape" && reading)) { read(); e.stopImmediatePropagation(); e.preventDefault(); return; }
-    keys.add(e.code); if (e.code === "Space" || e.code.startsWith("Arrow")) e.preventDefault();
-  }, true);
-  addEventListener("keyup", (e) => keys.delete(e.code));
-  addEventListener("blur", () => keys.clear());
-  cv.addEventListener("click", () => { if (reading) return; if (target) read(); else if (cv.requestPointerLock) { try { const p = cv.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (_) {} } });
-  let drag = false;
-  cv.addEventListener("pointerdown", () => drag = true); addEventListener("pointerup", () => drag = false);
-  addEventListener("pointermove", (e) => { if (on && !reading && (document.pointerLockElement === cv || drag)) P.a += e.movementX * .0032; });
+  function paint(t) {
+    const st = S(), L = LOOK[G.f], P = G.P, dpr = window.devicePixelRatio || 1, age = still ? 1e6 : t - G.born;
+    const lamp = (st.r + 1.5) * (.6 + .4 * Math.min(1, G.mem / 50)), rot = Math.max(0, Math.min(1, (70 - G.mem) / 60));
+    const shake = !still && t < G.shake ? (G.shake - t) / 40 : 0;
+    g.setTransform(dpr, 0, 0, dpr, (Math.random() - .5) * shake, (Math.random() - .5) * shake);
+    g.fillStyle = "#000"; g.fillRect(-9, -9, W * cw + 18, H * chh + 18);
+    g.font = chh * .92 + "px " + FACE; g.textAlign = "center"; g.textBaseline = "middle";
+    const ink = (v, ember) => { v = Math.max(0, Math.min(1, v)); const a = Math.round(v * 255); return ember ? "rgb(" + a + "," + Math.round(a * .42) + "," + Math.round(a * .12) + ")" : "rgb(" + a + "," + a + "," + a + ")"; };
+    const put = (ch, x, y, v, ember, ground) => {
+      if (ground != null) { g.fillStyle = ink(ground, ember); g.fillRect(x * cw, y * chh, cw, chh); }
+      if (ch !== " ") { g.fillStyle = ink(v, ember); g.fillText(ch, x * cw + cw / 2, y * chh + chh / 2 + 1); }
+    };
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const i = y * W + x, c = G.map[y][x], vis = G.vis[i], n = hsh(x, y, G.f + 1);
+      if (!vis) {
+        if (G.far && G.far.has(i)) put("*+"[(t / 300 + n * 9 | 0) & 1], x, y, .5 + .4 * Math.sin(t / 200 + n * 30), false);
+        else if (G.seen[i] && hsh(x, y, 77) >= rot) put(c === "#" ? L.wall[n * L.wall.length | 0] : c === st.fl ? L.fl[hsh(x, y, 5) * L.fl.length | 0] : c, x, y, .15 + .05 * n, false, c === "#" ? L.slab * .25 : null);
+        continue;
+      }
+      const lum = Math.max(.3, Math.min(1, 1.2 - Math.hypot(x - P.x, (y - P.y) * 1.6) / lamp));
+      let ch = c, v = lum, em = false, ground = null;
+      if (c === "#") { ch = L.wall[n * L.wall.length | 0]; ground = L.slab * lum; v = lum * (.5 + .3 * n); if (L.hot) { em = true; v *= .8 + .2 * Math.sin(t / 900 + n * 6); } }
+      else if (c === st.fl) { ch = L.fl[hsh(x, y, 5) * L.fl.length | 0]; v = lum * (.4 + .25 * n); if (G.f === 10 && hsh(x, y, t / 400 | 0) > .985) { ch = "*"; v = .9; } }
+      else if (c === "^") { ch = "^'\"*^`"[(t / 110 + n * 9 | 0) % 6]; v = .75 + .25 * Math.sin(t / 70 + n * 40); em = true; }
+      else if (c === "~") { const ph = y * .7 + x * .35 - t / 320 + n; ch = "~≈~-"[Math.floor(ph) & 3]; v = .6 + .3 * Math.sin(ph * 1.6); em = !!L.ember; }
+      else if (c === ",") { ch = ",~."[(t / 800 + n * 7 | 0) % 3]; v = lum * .45; }
+      else if (c === ">") v = .7 + .3 * Math.sin(t / 400);
+      else v = lum * .95;
+      const tp = G.traps.get(i); if (tp && tp.seen) { ch = "×"; v = .7 + .3 * Math.sin(t / 200); em = false; }
+      if (G.glow[i]) { v += G.glow[i] * (.6 + .4 * Math.sin(t / 90 + n * 20)); if (L.ember && c !== "#") em = true; }
+      const m = mobAt(x, y), it = m ? null : thingAt(x, y);
+      if (m) { em = false; ground = null; ch = m.g;
+        if (m.k === "servant") { ground = .55 + .45 * lum; v = 0; }                     // those who were sent: solid, the letter cut out
+        else if (m.k === "shade") v = .35 + .15 * Math.sin(t / 500 + m.x);
+        else if (m.k === "worm") { ch = "w~"[(t / 250 | 0) & 1]; v = .8; }
+        else v = m.hostile || m.ally ? 1 : .6;
+      } else if (it) { ch = it.g; v = .7 + .25 * Math.sin(t / 300 + n * 9); em = false; }
+      if (age < 700 && hsh(x, y, 3) * 600 > age) { ch = "░▒▓#%/\\"[Math.random() * 7 | 0]; v *= .45; ground = null; }      // it comes together out of noise
+      put(ch, x, y, v, em, ground);
+      if (m && m.ally) { g.fillStyle = "#fff"; g.fillRect(x * cw + 1, y * chh + chh - 2, cw - 2, 1); }
+    }
+    // the soul: its own lamp, dimmer for every memory gone
+    const self = .5 + .5 * Math.min(1, G.mems.length / 7);
+    g.shadowColor = "#fff"; g.shadowBlur = chh * .9 * self; g.font = "bold " + chh * .92 + "px " + FACE;
+    put("@", P.x, P.y, self, false); g.shadowBlur = 0; g.font = chh * .92 + "px " + FACE;
+    for (const f of fx) {
+      const a = t - f.t;
+      if (f.k === "blow" && a < 130) { g.fillStyle = "#fff"; g.fillRect(f.x * cw, f.y * chh, cw, chh); }
+      else if (f.k === "blow" && a < 420) for (let j = 0; j < 5; j++) { const d = a / 420, q = j * 1.26 + f.x; put("*'`.·"[j], f.x + Math.cos(q) * d * 2.2, f.y + Math.sin(q) * d * 1.4, 1 - d, false); }
+      else if (f.k === "word" && a < 2800) for (let j = 0; j < f.s.length; j++) { const d = a / 2800, sp = .5 + hsh(j, f.x, f.y);      // what you forget falls out of you, letter by letter
+        put(f.s[j], f.x - f.s.length / 2 + j + Math.sin(a / 300 + j) * d, f.y + d * d * sp * 9, (1 - d) * .95, false); }
+    }
+    if (age < 2600 && !st.open) {                                      // the name of the place, once, as you come into it
+      const al = age < 300 ? age / 300 : Math.max(0, 1 - (age - 1300) / 1300);
+      g.globalAlpha = al; g.fillStyle = "#000"; g.fillRect(0, H * chh * .36, W * cw, chh * 5.2);
+      g.fillStyle = "#fff"; if ("letterSpacing" in g) g.letterSpacing = ".3em";
+      g.font = chh * .9 + "px Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif"; g.fillStyle = "#9c9c9c"; g.fillText(ROM[G.f], W * cw / 2, H * chh * .36 + chh * 1.5);
+      g.font = chh * 1.5 + "px Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif"; g.fillStyle = "#fff"; g.fillText(st.n, W * cw / 2, H * chh * .36 + chh * 3.3);
+      if ("letterSpacing" in g) g.letterSpacing = "0px"; g.globalAlpha = 1;
+    }
+  }
+  (function loop(t) {
+    requestAnimationFrame(loop);
+    if (!on || scene !== "hell" || !G || G.over || (still ? !dirty : t - lastPaint < 66)) return;
+    lastPaint = t; dirty = false; paint(t);
+  })(0);
   addEventListener("resize", () => { if (on) size(); });
-  requestAnimationFrame(frame);
-  return { enter, leave, P, sprites, S, get on() { return on; } };
+  function draw() {
+    const P = G.P, a = allies(); dirty = true;
+    $("locus").textContent = ROM[G.f] + " · " + S().n;
+    $("sensus").textContent = "Substance " + Math.max(0, P.hp) + "/" + P.mhp + " · Memoria " + Math.max(0, G.mem) + " · Torment " + G.torment + " · Hardening " + P.lv +
+      Object.entries({ held: "held fast", stone: "stone", conf: "astray", blind: "blinded", deaf: "deafened", mute: "tongue-tied", raw: "raw", venom: "stung" }).map(([k, w]) => G.ail[k] > 0 ? " · " + w + " " + G.ail[k] : "").join("");
+    const kept = MEMS.concat(G.mems.filter((m) => !MEMS.includes(m))).map((m) => G.mems.includes(m) ? m : "░".repeat(m.length));     // what is gone leaves its shape
+    $("status").textContent = "You still remember: " + kept.join(", ") + "." +
+      (a.length ? "  With you: " + a.map((m) => m.n + " " + m.hp + "/" + m.mhp).join(", ") + "." : "") +
+      "  Carried: [1] relics " + G.inv[0] + ", [2] water " + G.inv[1] + ", [3] names " + G.inv[2] + ".";
+    $("log").replaceChildren(...G.log.map((t) => el("p", null, t)));
+    $("found").textContent = G.found.size + " of " + TABLETS.length + " tablets read";
+    $("infernus").classList.toggle("tenebrae", G.f === 12 && !G.over);
+  }
+
+  /* The house's condemned records lie where their kind belongs. Purgatory's are not here. */
+  const TABLETS = [];
+  REGISTRUM.vas.records.forEach((r, i) => TABLETS.push({ s: "vas", i, f: r.kind === "history" ? 0 : r.kind === "work" ? 2 : 7 }));
+  REGISTRUM.index.records.forEach((r, i) => { if (r.kind === "damn") TABLETS.push({ s: "index", i, f: 10 }); });
+
+  function fresh() {
+    G = { f: 0, P: { n: "you", x: 0, y: 0, hp: 30, mhp: 30, at: 4, df: 1, lv: 1, xp: 0 }, mem: 100, mems: MEMS.slice(), torment: 0,
+      inv: [1, 0, 0], dir: [1, 0], ail: { held: 0, stone: 0, conf: 0, blind: 0, deaf: 0, mute: 0, raw: 0, burn: 0, venom: 0 }, turn: 0, log: [], prayed: 0, over: null, dark: 0, found: new Set(), mobs: [], told: {} };
+    dlg = null; reading = false; lectio.hidden = true; $("finis").hidden = true; cv.hidden = false;
+    gen(); say("You died. You remember that much."); say("No one judged you to your face. You are simply here, and He is not."); say(S().say);
+    fov(); draw();
+  }
+  const MOVES = { arrowup: [0, -1], w: [0, -1], arrowdown: [0, 1], s: [0, 1], arrowleft: [-1, 0], a: [-1, 0], arrowright: [1, 0], d: [1, 0] };
+  function key(k) {
+    k = k.toLowerCase();
+    if (reading) { reading = false; lectio.hidden = true; return true; }
+    if (dlg) { if (k >= "1" && +k <= dlg.length) choose(+k - 1); else if (k === "escape") choose(dlg.length - 1); return true; }
+    if (k === "escape") return false;                 // the mirror is lowered
+    if (G.over) { if (k === "enter") fresh(); return true; }
+    if (MOVES[k]) step(MOVES[k][0], MOVES[k][1]);
+    else if (k === " " || k === ".") tick();
+    else if (k === "t") talk();
+    else if (k === "g") devour();
+    else if (k === "p") pray();
+    else if (k === "e") read();
+    else if (k === "l") legion();
+    else if (k === "enter" || k === ">") descend();
+    else if (k === "1" || k === "2" || k === "3") use(+k - 1);
+    else return false;
+    return true;
+  }
+  addEventListener("keydown", (e) => {
+    if (!on || scene !== "hell" || depth < 1 || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (key(e.key)) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
+  function enter() { on = true; size(); if (!G || G.over) fresh(); else draw(); }
+  function leave() { on = depth > 0; dlg = null; reading = false; lectio.hidden = true; travel(0, () => { on = false; $("glass").focus(); }); }
+  return { enter, leave, key, fresh, TRAPS, spring, tick, seed(n) { rs = n >>> 0; }, get G() { return G; }, get on() { return on; } };
 })();
 
 $("state").innerHTML = REGISTRUM.sample
